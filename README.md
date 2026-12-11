@@ -19,18 +19,23 @@ development with PathVelo"*).
    | `velobench-c2f` | 3.9 | `cell2fate`, `cellDancer 1.1.7` | [`envs/velobench-c2f.txt`](envs/velobench-c2f.txt) |
    | `velobench-rgv` | 3.10 | `RegVelo 1.0`, `CellRank` GPCCA CRISPR eval | [`envs/velobench-rgv.txt`](envs/velobench-rgv.txt) |
 
-2. Download public datasets and assemble gene-set panels into the benchmark
-   working directory (defaults to the repo root, or override with
+2. Download all public benchmark datasets and assemble gene-set panels into the
+   benchmark working directory (defaults to the repo root, or override with
    `export PATHVELO_BENCH_ROOT=/path/to/workdir`):
 
    ```bash
-   python benchmarks/common/prepare_gene_sets.py
-   bash benchmarks/common/fetch_huang_datasets.sh
+   # In the primary `pathvelo-gpu` environment:
+   python benchmarks/common/prepare_gene_sets.py      # Enrichr GMTs + general_panel / pancreas_panel
+   python benchmarks/common/prepare_core_datasets.py  # 6 core scVelo datasets (Pancreas, BoneMarrow, Gastrulation, DentateGyrus)
+   bash benchmarks/common/fetch_huang_datasets.sh     # Held-out Huang et al. datasets (Zenodo 18205008)
+   python benchmarks/common/prepare_labeling_data.py  # GEO GSE141851 neurons + GSE128365 organoids
+
+   # In the `velobench-rgv` environment (for the zebrafish CRISPR benchmark):
+   python benchmarks/common/prepare_zebrafish_data.py # regvelo.datasets zebrafish_nc, zebrafish_perturb, zebrafish_grn
    ```
 
-   Core datasets (`pancreas`, `bonemarrow`, `gastrulation_e75`, `erythroid_full`,
-   `gastrulation_atlas`, `pbmc68k_ctrl`) are fetched via `scvelo.datasets` /
-   `cellrank.datasets` or placed under `$PATHVELO_BENCH_ROOT/data/`.
+   Every script is idempotent (skips files already present unless `--force` is
+   passed) and writes directly into `$PATHVELO_BENCH_ROOT/{gene_sets,data,cache}/`.
 
 ## Repository layout
 
@@ -38,7 +43,11 @@ development with PathVelo"*).
 - `paths.py` — centralized `PATHVELO_BENCH_ROOT` and optional `PATHVELO_SRC` resolution.
 - `eval_common.py` — unified CBDir (`score`, `reverse`, anti-symmetric `net`), `ICVCoh`, antisymmetric Helmholtz–Hodge pseudotime, shared-gene subset, and $W^+$ projection evaluators.
 - `huang_loader.py`, `datasets_14.py`, `gastrulation_atlas.py` — dataset loaders and canonical lineage transition registries (15 datasets including the 89,267-cell mouse gastrulation atlas).
-- `prepare_gene_sets.py` & `fetch_huang_datasets.sh` — Enrichr GMT / panel assembly and Zenodo dataset download helpers.
+- `prepare_gene_sets.py` — downloads Enrichr GMT libraries and assembles `general_panel.gmt` and `pancreas_panel.gmt`.
+- `prepare_core_datasets.py` — downloads the 6 core `scvelo.datasets` `.h5ad` files (`pancreas`, `bonemarrow`, `erythroid_full`, `gastrulation_e75`, `gastrulation_atlas`, `dentategyrus`).
+- `fetch_huang_datasets.sh` — downloads the held-out Huang et al. (Zenodo 18205008) `.h5ad` files (`forebrain`, `retina`, `hindbrain_pons`, `small_intestine`, `hematopoiesis`, `dentategyrus`, `scnt_neurons`, `fucci_rpe1`, `rpe_phase`, `pbmc68k_ctrl`).
+- `prepare_labeling_data.py` — downloads raw GEO count tables (GSE141851, GSE128365) and builds `cache/labeling/scnt_neurons_4su.h5ad` and `cache/labeling/sceu_organoid.h5ad`.
+- `prepare_zebrafish_data.py` — downloads `zebrafish_nc.h5ad`, `zebrafish_perturb.h5ad`, and `zebrafish_grn.csv` via `regvelo.datasets` (`velobench-rgv` env).
 
 ### 15-dataset × 7-peer-family benchmarks (`benchmarks/baselines/`)
 - `run_pathvelo.py`, `run_velovi.py`, `run_celldancer.py`, `run_unitvelo.py`, `run_cell2fate.py`, `run_regvelo.py` — Stage-1 runners across all 15 datasets.
