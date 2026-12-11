@@ -42,6 +42,7 @@ ROOT = _BENCH_ROOT
 RES = ROOT / "results"
 RES_BL = RES / "baselines"
 FIG = ROOT / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",

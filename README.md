@@ -75,9 +75,10 @@ development with PathVelo"*).
 ### Perturbation & CRISPR benchmarks (`benchmarks/perturbation/`)
 - `zebrafish_eval_utils.py`, `run_pathvelo_zebrafish.py`, `run_regvelo_official.py`, `eval_crispr_19ko.py` — matched 19-KO and 20-KO zebrafish neural crest CRISPR benchmark against official hard-GRN `RegVelo 1.0`.
 - `pancreas_fate_redirection.py`, `pancreas_68gp_null.py` — GRN-free absorbing Markov fate redirection and unified 5-seed 68-program single-program clamp null on mouse pancreas.
+- `export_crispr_ko_table.py` — per-KO pigment depletion table read by `make_figures.py` (run after `run_pathvelo_zebrafish.py`).
 
 ### Publication figures (`benchmarks/figures/`)
-- `make_figures.py` — generates the main and supplementary manuscript figures from saved JSON/NPZ outputs.
+- `make_figures.py` — generates the benchmark, atlas, labeling, residual and perturbation figures from saved JSON/NPZ outputs (not every manuscript figure; stream, direction and program-trend panels are not covered here).
 
 ## License
 
