@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Benchmark data, caches, models, outputs, and downloaded third-party GMTs
+data/
+cache/
+results/
+figures/
+models/
+gene_sets/
+*.h5ad
+*.npz
+*.pt
+*.gmt
