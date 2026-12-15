@@ -14,7 +14,8 @@ For every pathway perturbation (plus an unrelated negative-control pathway), com
     through the kinetic rate network f(z) -> (alpha, beta, gamma).
 
 Output:
-  - results/perturb_biology_showcase.json
+  - results/perturb_biology_showcase_1seed.json (single-seed exploratory run; the 5-seed
+    publication table results/perturb_biology_showcase.json is written by pancreas_68gp_null.py)
 """
 from __future__ import annotations
 
@@ -43,7 +44,7 @@ from benchmarks.common.eval_common import load_raw_stage1
 warnings.filterwarnings("ignore")
 
 ROOT = _BENCH_ROOT
-OUT = ROOT / "results/perturb_biology_showcase.json"
+OUT = ROOT / "results/perturb_biology_showcase_1seed.json"
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
@@ -244,6 +245,7 @@ def main():
             {"label": "NegCtrl: Pancreas / Spermatogenesis", "substrings": ["Spermatogenesis", "Pancreas Beta", "Bile Acid"], "mode": "clamp_low"},
         ],
     )
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=2))
     print(f"\nSaved {OUT}", flush=True)
 

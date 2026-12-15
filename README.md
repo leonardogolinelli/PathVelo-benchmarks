@@ -13,11 +13,30 @@ development with PathVelo"*).
 
    | Environment | Python | Methods | Lockfile |
    | --- | --- | --- | --- |
-   | `pathvelo-gpu` | 3.11 | PathVelo, scVelo, shared evaluator | [`envs/pathvelo-gpu.txt`](envs/pathvelo-gpu.txt) |
+   | `pathvelo-gpu` | 3.11 | PathVelo (`v0.15.0`), scVelo, shared evaluator | [`envs/pathvelo-gpu.txt`](envs/pathvelo-gpu.txt) |
    | `velobench` | 3.10 | `scVelo`, `veloVI`, `Dynamo 1.4.1` | [`envs/velobench.txt`](envs/velobench.txt) |
    | `velobench-utv` | 3.10 | `UniTVelo 0.2.5.2` | [`envs/velobench-utv.txt`](envs/velobench-utv.txt) |
    | `velobench-c2f` | 3.9 | `cell2fate`, `cellDancer 1.1.7` | [`envs/velobench-c2f.txt`](envs/velobench-c2f.txt) |
    | `velobench-rgv` | 3.10 | `RegVelo 1.0`, `CellRank` GPCCA CRISPR eval | [`envs/velobench-rgv.txt`](envs/velobench-rgv.txt) |
+
+   Create each environment with `conda` and pass the matching PyTorch wheel index so `+cu121` / `+cu113` tags resolve directly:
+
+   ```bash
+   conda create -n pathvelo-gpu python=3.11 -y
+   conda run -n pathvelo-gpu pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/pathvelo-gpu.txt
+
+   conda create -n velobench python=3.10 -y
+   conda run -n velobench pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/velobench.txt
+
+   conda create -n velobench-utv python=3.10 -y
+   conda run -n velobench-utv pip install -r envs/velobench-utv.txt
+
+   conda create -n velobench-c2f python=3.9 -y
+   conda run -n velobench-c2f pip install --extra-index-url https://download.pytorch.org/whl/cu113 -r envs/velobench-c2f.txt
+
+   conda create -n velobench-rgv python=3.10 -y
+   conda run -n velobench-rgv pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/velobench-rgv.txt
+   ```
 
 2. Download all public benchmark datasets and assemble gene-set panels into the
    benchmark working directory (defaults to the repo root, or override with
@@ -74,11 +93,45 @@ development with PathVelo"*).
 
 ### Perturbation & CRISPR benchmarks (`benchmarks/perturbation/`)
 - `zebrafish_eval_utils.py`, `run_pathvelo_zebrafish.py`, `run_regvelo_official.py`, `eval_crispr_19ko.py` — matched 19-KO and 20-KO zebrafish neural crest CRISPR benchmark against official hard-GRN `RegVelo 1.0`.
-- `pancreas_fate_redirection.py`, `pancreas_68gp_null.py` — GRN-free absorbing Markov fate redirection and unified 5-seed 68-program single-program clamp null on mouse pancreas.
-- `export_crispr_ko_table.py` — per-KO pigment depletion table read by `make_figures.py` (run after `run_pathvelo_zebrafish.py`).
+- `pancreas_68gp_null.py` — 5-seed GRN-free absorbing Markov fate redirection (`results/perturb_biology_showcase.json`) and unified 68-program single-program clamp null (`results/phase2_pancreas_all68_clamps.json`) read by `make_figures.py`.
+- `pancreas_fate_redirection.py` — standalone 1-seed exploratory fate-redirection script (`results/perturb_biology_showcase_1seed.json`) and shared Markov absorption helpers.
+- `export_crispr_ko_table.py` — per-KO pigment depletion table (`results/check1_crispr_per_ko.json`) read by `make_figures.py` (run after `run_pathvelo_zebrafish.py`).
 
 ### Publication figures (`benchmarks/figures/`)
-- `make_figures.py` — generates the benchmark, atlas, labeling, residual and perturbation figures from saved JSON/NPZ outputs (not every manuscript figure; stream, direction and program-trend panels are not covered here).
+- `make_figures.py` — generates the benchmark, atlas, labeling, residual and perturbation figures from saved JSON/NPZ outputs (not every manuscript figure; stream, direction and program-trend panels are not covered here). Note that saved `.npz`/JSON keys `lineagevi_gene`, `lineagevi_pinv`, and `lineagevi_jvp` denote `PathVelo (gene)`, `PathVelo (pinv)`, and `PathVelo (jvp)`.
+
+## End-to-end reproduction order
+
+After running the dataset download scripts above, execute the benchmark stages in this order before calling `make_figures.py` (for a quick single-dataset smoke test of Stage 1, run `python benchmarks/baselines/run_pathvelo.py --datasets pancreas`):
+
+```bash
+# 1. Stage-1 15-dataset baselines across all 5 environments + unified Hodge rescoring
+bash benchmarks/baselines/run_all15.sh
+conda run -n pathvelo-gpu python benchmarks/baselines/evaluate_all.py
+conda run -n pathvelo-gpu python benchmarks/baselines/rescore_hodge_stats.py
+conda run -n pathvelo-gpu python benchmarks/baselines/rescore_atlas_hodge.py
+
+# 2. Controlled ablations & expanded PBMC 68k negative control
+conda run -n pathvelo-gpu python benchmarks/controls/fairness_and_shuffled.py
+conda run -n pathvelo-gpu python benchmarks/controls/pbmc_null_expanded.py
+
+# 3. Metabolic-labeling head-to-head vs. Dynamo 1.4.1
+conda run -n velobench python benchmarks/labeling/run_dynamo.py
+conda run -n pathvelo-gpu python benchmarks/labeling/benchmark_labeling_matched.py
+
+# 4. Orthogonal residual gene-program & PCA/NMF benchmarks
+conda run -n pathvelo-gpu python benchmarks/residual/benchmark_residual_vs_pca_nmf.py
+
+# 5. Zebrafish CRISPR & 5-seed pancreas/bone-marrow pathway perturbation benchmarks
+conda run -n pathvelo-gpu python benchmarks/perturbation/run_pathvelo_zebrafish.py
+conda run -n velobench-rgv python benchmarks/perturbation/run_regvelo_official.py
+conda run -n pathvelo-gpu python benchmarks/perturbation/eval_crispr_19ko.py
+conda run -n pathvelo-gpu python benchmarks/perturbation/export_crispr_ko_table.py
+conda run -n pathvelo-gpu python benchmarks/perturbation/pancreas_68gp_null.py
+
+# 6. Render Figures 2, 3, 5, 6, and 7 into figures/
+conda run -n pathvelo-gpu python benchmarks/figures/make_figures.py
+```
 
 ## License
 

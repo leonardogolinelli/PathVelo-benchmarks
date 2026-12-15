@@ -1,12 +1,13 @@
 """Stage 1 External Baselines Part A (native in pathvelo-gpu):
-  - PathVelo v0.14.0 (3 seeds: gene + primal pinv + jvp)
+  - PathVelo v0.15.0 (3 seeds: gene + primal pinv + jvp; 1 seed on 89k gastrulation_atlas)
   - scVelo (stochastic, official default preprocessing)
   - scVelo (dynamical, official default preprocessing)
   - Reviewer-proof control: scVelo (stochastic & dynamical) + shared (u+s) normalization!
 
 Evaluated through the SINGLE shared Huang/VeloBench evaluator (`eval_common.py`)
-across the 4 development datasets + PBMC 68k negative control (+ 89k atlas for
-PathVelo & scVelo stochastic).
+across all 15 datasets (4 core developmental + 9 external Huang et al. + PBMC 68k
+negative control + 89k mouse gastrulation atlas). Pass `--datasets pancreas ...`
+to run a subset for quick smoke testing.
 """
 from __future__ import annotations
 
@@ -279,10 +280,31 @@ def _fmt(m: dict, kind: str) -> str:
 
 
 def main():
+    import argparse
+
     from benchmarks.common.huang_loader import ALL_DATASETS
 
-    results = {}
-    for name in ALL_DATASETS:
+    parser = argparse.ArgumentParser(description="Run Stage-1 PathVelo + scVelo baselines.")
+    parser.add_argument(
+        "--datasets",
+        nargs="+",
+        default=None,
+        help="Optional subset of dataset names to run (defaults to all 15 datasets).",
+    )
+    args = parser.parse_args()
+    selected = list(ALL_DATASETS) if args.datasets is None else list(args.datasets)
+    unknown = [d for d in selected if d not in ALL_DATASETS]
+    if unknown:
+        parser.error(f"Unknown dataset(s) {unknown}; choose from {list(ALL_DATASETS)}.")
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    summary_path = OUT_DIR / "stage1_native_summary.json"
+    results = (
+        json.loads(summary_path.read_text())
+        if (args.datasets is not None and summary_path.exists())
+        else {}
+    )
+    for name in selected:
         print(f"\n==================== {name} ====================", flush=True)
         ds = load_raw_stage1(name)
         kind = ds["kind"]
@@ -297,8 +319,7 @@ def main():
             if v is not None:
                 print(f"  {k:30s}: {_fmt(v, kind)}", flush=True)
         results[name] = res
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-        (OUT_DIR / "stage1_native_summary.json").write_text(json.dumps(results, indent=2))
+        summary_path.write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":
