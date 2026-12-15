@@ -45,7 +45,7 @@ nvidia-nvjitlink-cu12==12.9.86
 nvidia-nvtx-cu12==12.1.105
 packaging
 pandas==2.3.3
-pathvelo @ git+https://github.com/leonardogolinelli/PathVelo.git@93fd146931866f9188088a8e16ec5c56594038a6
+pathvelo @ git+https://github.com/leonardogolinelli/PathVelo.git@2147d5a663abc19e9aa2362cdf66703d53f9be17
 patsy==1.0.3
 pillow==13.0.0
 pluggy==1.7.0
