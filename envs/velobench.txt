@@ -85,6 +85,7 @@ optax==0.2.9
 orbax-checkpoint==0.11.39
 packaging
 pandas==2.3.3
+pathvelo @ git+https://github.com/leonardogolinelli/PathVelo.git@7356ec02c76fc452a2ac654015208e311a4dc3c8
 patsy==1.0.3
 pillow==12.3.0
 platformdirs==4.12.4

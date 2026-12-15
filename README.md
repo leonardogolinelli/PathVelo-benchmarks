@@ -38,6 +38,8 @@ development with PathVelo"*).
    conda run -n velobench-rgv pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/velobench-rgv.txt
    ```
 
+   *(CPU / macOS single-dataset smoke tests: the lockfiles above pin Linux CUDA wheels to reproduce the exact GPU benchmark environment. To smoke-test `PathVelo` + `scVelo` on CPU without CUDA wheels, install `PathVelo` with `"torch>=2.1"` CPU wheel + `pip install -e ".[examples]"` and run `python benchmarks/baselines/run_pathvelo.py --datasets pancreas` directly in that virtualenv.)*
+
 2. Download all public benchmark datasets and assemble gene-set panels into the
    benchmark working directory (defaults to the repo root, or override with
    `export PATHVELO_BENCH_ROOT=/path/to/workdir`):
@@ -125,8 +127,8 @@ conda run -n pathvelo-gpu python benchmarks/residual/benchmark_residual_vs_pca_n
 # 5. Zebrafish CRISPR & 5-seed pancreas/bone-marrow pathway perturbation benchmarks
 conda run -n pathvelo-gpu python benchmarks/perturbation/run_pathvelo_zebrafish.py
 conda run -n velobench-rgv python benchmarks/perturbation/run_regvelo_official.py
-conda run -n pathvelo-gpu python benchmarks/perturbation/eval_crispr_19ko.py
-conda run -n pathvelo-gpu python benchmarks/perturbation/export_crispr_ko_table.py
+conda run -n velobench-rgv python benchmarks/perturbation/eval_crispr_19ko.py
+conda run -n velobench-rgv python benchmarks/perturbation/export_crispr_ko_table.py
 conda run -n pathvelo-gpu python benchmarks/perturbation/pancreas_68gp_null.py
 
 # 6. Render Figures 2, 3, 5, 6, and 7 into figures/
