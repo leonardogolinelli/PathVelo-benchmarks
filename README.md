@@ -1,9 +1,12 @@
 # PathVelo Benchmarks
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304640.svg)](https://doi.org/10.5281/zenodo.25304640)
+
 Reproducibility scripts, unified evaluators, and frozen environment lockfiles for
 the PathVelo preprint (*"Mapping program-level transcriptional dynamics across
 development with PathVelo"*).
 
+- **Preprint:** [doi:10.5281/zenodo.25304640](https://doi.org/10.5281/zenodo.25304640)
 - **Core PathVelo package:** [leonardogolinelli/PathVelo](https://github.com/leonardogolinelli/PathVelo) (MIT license)
 
 ## Setup
@@ -134,6 +137,24 @@ conda run -n pathvelo-gpu python benchmarks/perturbation/pancreas_68gp_null.py
 
 # 6. Render Figures 2, 3, 4, 6, 7, and 8 into figures/
 conda run -n pathvelo-gpu python benchmarks/figures/make_figures.py
+```
+
+## Citation
+
+If you use these benchmarks or PathVelo in your research, please cite the preprint:
+
+> Golinelli, L. (2026). *Mapping program-level transcriptional dynamics across development with PathVelo*. Zenodo. https://doi.org/10.5281/zenodo.25304640
+
+```bibtex
+@misc{golinelli2026pathvelo,
+  author       = {Golinelli, Leonardo},
+  title        = {Mapping program-level transcriptional dynamics across development with {PathVelo}},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25304640},
+  url          = {https://doi.org/10.5281/zenodo.25304640}
+}
 ```
 
 ## License
