@@ -178,7 +178,7 @@ def make_fig2_split():
     cbar.set_label("Mean CBDir (net / one-way)", fontsize=8.8)
     cbar.ax.tick_params(labelsize=8.2)
     ax.set_title(
-        "Directional accuracy across 13 non-atlas developmental & cyclic datasets (anti-symmetric net CBDir, fwd/total [bwd], and standard one-way CBDir)",
+        "Directional accuracy across 13 non-atlas developmental & cyclic datasets (net CBDir, fwd/total(bwd), and standard one-way CBDir)",
         fontsize=10.8, fontweight="bold", color=NAVY, pad=22,
     )
     for ext in ("pdf", "png"):
@@ -259,8 +259,8 @@ def make_fig2_split():
     ax_c.invert_yaxis()
     ax_c.set_xlim(0.0, 1.28)
     ax_c.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    ax_c.set_xlabel("Fixed Hodge PT transition AUC (11 acyclic ds)", fontsize=8.4, fontweight="bold")
-    ax_c.set_title("B. Global Hodge pseudotime ordering (fixed)", fontsize=9.8, fontweight="bold", color=NAVY)
+    ax_c.set_xlabel("Antisymmetric Hodge PT transition AUC (11 acyclic ds)", fontsize=8.4, fontweight="bold")
+    ax_c.set_title("B. Global antisymmetric Hodge pseudotime", fontsize=9.8, fontweight="bold", color=NAVY)
     ax_c.legend(loc="lower left", fontsize=7.2, frameon=True)
     ax_c.spines[["top", "right"]].set_visible(False)
     ax_c.grid(axis="x", alpha=0.22)
@@ -431,7 +431,7 @@ def make_fig3_atlas89k():
             rho = frec.get("pt_spearman", rec.get("pt_spearman", np.nan))
             ax1.barh(idx - h, fwd_frac, height=h, color="#1b6ca8", label="Fwd transitions / 29" if idx == 0 else None)
             if np.isfinite(pt_auc):
-                ax1.barh(idx, pt_auc, height=h, color="#2ca25f", alpha=0.88, label="Fixed Hodge PT AUC" if idx == 0 else None)
+                ax1.barh(idx, pt_auc, height=h, color="#2ca25f", alpha=0.88, label="Antisymmetric Hodge PT AUC" if idx == 0 else None)
             if np.isfinite(rho):
                 ax1.barh(idx + h, max(rho, 0.0), height=h, color="#d95f0e", alpha=0.88, label="E6.5→E8.5 Spearman ρ" if idx == 0 else None)
             ax1.text(fwd_frac + 0.015, idx - h, f"{int(round(rec['fwd_mean']))}/29 (net {rec['net_mean']:+.3f})", va="center", fontsize=7.4, fontweight="bold" if idx < 3 else "normal")

@@ -393,6 +393,9 @@ def evaluate_velocity(
             layers={"Ms": Xv, "velocity": Vv},
             obsm={"X_pathvelo": Xv, "velocity_gp": Vv, "X_pca": ref_pca},
         )
+        # Note: space_label == "program" uses unstandardized program coordinates (matching
+        # rescore_hodge_stats.py / Table 1), whereas "program_pinv" / "program_full" uses
+        # per-dimension variance-standardized Hodge scoring (space="gene", Table S6 top block).
         pt_space = "program" if space_label == "program" else "gene"
         df_pt = pv.tl.pseudotime(tmp, space=pt_space, knn_rep="X_pca", n_neighbors=30)
         meta = tmp.uns["pathvelo_pseudotime"]

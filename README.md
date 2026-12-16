@@ -83,6 +83,7 @@ development with PathVelo"*).
 - `reproducibility_audit.py` — separate-kNN out-of-sample bi-CV and reproducibility audits.
 - `supplementary_audits.py` — shared-gene parity, $W^+$ projection parity, atlas `pinv`/`jvp` checks, and supplementary figure/table regeneration.
 - `top_velocity_programs.py` — unbiased per-stage top `velocity_gp` ranking on mouse pancreas.
+- `program_contributions_audit.py` — exact additive per-gene attributions (`program_contributions`) for mouse pancreas and three-batch erythroid (Supplementary Table S12).
 
 ### Metabolic-labeling benchmarks (`benchmarks/labeling/`)
 - `run_dynamo.py` — `Dynamo 1.4.1` metabolic-labeling runner on scEU-seq RPE1-FUCCI, scNT-seq neurons, and scEU-seq intestinal organoids.
@@ -131,7 +132,7 @@ conda run -n velobench-rgv python benchmarks/perturbation/eval_crispr_19ko.py
 conda run -n velobench-rgv python benchmarks/perturbation/export_crispr_ko_table.py
 conda run -n pathvelo-gpu python benchmarks/perturbation/pancreas_68gp_null.py
 
-# 6. Render Figures 2, 3, 5, 6, and 7 into figures/
+# 6. Render Figures 2, 3, 4, 6, 7, and 8 into figures/
 conda run -n pathvelo-gpu python benchmarks/figures/make_figures.py
 ```
 
