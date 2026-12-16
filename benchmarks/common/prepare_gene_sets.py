@@ -10,6 +10,7 @@ used in the PathVelo preprint:
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -49,10 +50,18 @@ def _write_gmt(path: Path, sets: dict[str, list[str]]) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-download Enrichr libraries even if already present locally.",
+    )
+    args = parser.parse_args()
+
     GENE_SETS_DIR.mkdir(parents=True, exist_ok=True)
     for lib in ENRICHR_LIBRARIES:
         dest = GENE_SETS_DIR / f"{lib}.gmt"
-        if not dest.exists():
+        if args.force or not dest.exists() or dest.stat().st_size == 0:
             print(f"Downloading {lib} -> {dest}")
             pv.pp.download_enrichr_library(lib, dest)
         else:
