@@ -212,8 +212,12 @@ def make_fig2_split():
         m_sn = float(np.mean([s1[d][k_sn]["net_mean"] for d in core_keys]))
         ax_b.bar(idx - w / 2, m_def, width=w, color="#bdbdbd", edgecolor="#444", lw=0.6, label="Official default norm" if idx == 0 else None)
         ax_b.bar(idx + w / 2, m_sn, width=w, color="#41ab5d", edgecolor="#1b5e20", lw=0.6, label="+ shared (u+s) norm" if idx == 0 else None)
-        ax_b.text(idx - w / 2 - 0.03, m_def + (0.012 if m_def >= 0 else -0.025), f"{m_def:+.2f}", ha="center", va="bottom" if m_def >= 0 else "top", fontsize=7.1)
-        ax_b.text(idx + w / 2 + 0.03, m_sn + (0.014 if m_sn >= 0 else -0.025), f"{m_sn:+.2f}", ha="center", va="bottom" if m_sn >= 0 else "top", fontsize=7.1, fontweight="bold", color="#1b5e20")
+        if m_def >= 0 and m_sn > m_def:
+            ax_b.text(idx - 0.045, m_def + 0.010, f"{m_def:+.2f}", ha="right", va="bottom", fontsize=6.4)
+        else:
+            ax_b.text(idx - w / 2, m_def + (0.010 if m_def >= 0 else -0.025), f"{m_def:+.2f}", ha="center", va="bottom" if m_def >= 0 else "top", fontsize=6.5)
+        dx_sn = -0.025 if idx == 0 else (0.020 if idx == 2 else 0.0)
+        ax_b.text(idx + w / 2 + dx_sn, m_sn + (0.014 if m_sn >= 0 else -0.025), f"{m_sn:+.2f}", ha="center", va="bottom" if m_sn >= 0 else "top", fontsize=6.5, fontweight="bold", color="#1b5e20")
         x_pos.append(idx)
         x_labels.append(lbl)
     ax_b.axvline(2.58, color="#666", lw=0.9, ls=":")
@@ -553,10 +557,10 @@ def make_fig5_labeling():
     b1 = ax.bar(x - w / 2, nets_b, width=w, color="#1b6ca8", label="Mean net CBDir")
     b2 = ax.bar(x + w / 2, rhos_b, width=w, color="#d95f0e", alpha=0.86, label="Hodge PT vs KCl min (ρ)")
     for idx_b, bars in enumerate((b1, b2)):
-        dx = -0.025 if idx_b == 0 else 0.025
+        dx = -0.055 if idx_b == 0 else 0.055
         for b in bars:
             v = b.get_height()
-            ax.text(b.get_x() + b.get_width() / 2 + dx, v + (0.014 if v >= 0 else -0.018), f"{v:+.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6.6)
+            ax.text(b.get_x() + b.get_width() / 2 + dx, v + (0.014 if v >= 0 else -0.018), f"{v:+.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6.5)
     ax.set_xticks(x)
     ax.set_xticklabels(labels_b, fontsize=7.6)
     ax.set_ylim(-0.16, 0.52)
