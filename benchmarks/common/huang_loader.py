@@ -5,7 +5,7 @@ guaranteeing that EVERY baseline (PathVelo, scVelo, veloVI, UniTVelo, RegVelo,
 cell2fate, cellDancer) receives the EXACT SAME raw integer counts, cell ordering,
 gene symbols, cluster labels, and batch keys across all 15 datasets:
   - Core 6: pancreas, erythroid_full, gastrulation_e75, bonemarrow, pbmc68k_ctrl, gastrulation_atlas
-  - Held-out 9 (Huang et al. Genome Biology 2026): forebrain, retina, hindbrain_pons,
+  - Held-out 9 (Huang et al., bioRxiv 2026, doi:10.64898/2026.01.03.697314): forebrain, retina, hindbrain_pons,
     small_intestine, hematopoiesis, dentategyrus, scnt_neurons, fucci_rpe1, rpe_phase
 """
 from __future__ import annotations
