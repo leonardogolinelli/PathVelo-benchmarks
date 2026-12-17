@@ -2,7 +2,7 @@
 # Sequential zero-overlap orchestrator for all 15 datasets x 7 external peer families.
 # Runs across the five isolated conda environments defined in envs/*.txt.
 # Configure paths via environment variables:
-#   CONDA_ENVS_DIR      Directory containing conda envs (default: $HOME/miniconda3/envs)
+#   CONDA_ENVS_DIR      Directory containing conda envs (default: auto-detected via `conda info --base`, else $HOME/miniconda3/envs)
 #   PATHVELO_BENCH_ROOT Benchmark working directory (default: repository root)
 #   PATHVELO_SRC        Optional path to PathVelo/src for envs without pip-installed pathvelo
 
@@ -10,7 +10,16 @@ set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 export PATHVELO_BENCH_ROOT="${PATHVELO_BENCH_ROOT:-$REPO_ROOT}"
-CONDA="${CONDA_ENVS_DIR:-$HOME/miniconda3/envs}"
+if [ -n "${CONDA_ENVS_DIR:-}" ]; then
+  CONDA="$CONDA_ENVS_DIR"
+else
+  CONDA_BASE="$(conda info --base 2>/dev/null || true)"
+  if [ -n "$CONDA_BASE" ] && [ -d "$CONDA_BASE/envs" ]; then
+    CONDA="$CONDA_BASE/envs"
+  else
+    CONDA="$HOME/miniconda3/envs"
+  fi
+fi
 
 ts() { date "+%Y-%m-%d %H:%M:%S"; }
 

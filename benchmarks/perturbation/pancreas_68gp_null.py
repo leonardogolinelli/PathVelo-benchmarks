@@ -373,6 +373,7 @@ def main():
     all68, pan_show, fresh_negctrl = run_pancreas_3seed()
     bm_show = run_bonemarrow_3seed()
 
+    OUT_ALL68.parent.mkdir(parents=True, exist_ok=True)
     OUT_ALL68.write_text(json.dumps(all68, indent=2))
     print(f"Saved {OUT_ALL68}", flush=True)
 
@@ -381,6 +382,7 @@ def main():
         "pancreas_single_negctrl": fresh_negctrl,
         "bonemarrow": bm_show,
     }
+    OUT_SHOWCASE.parent.mkdir(parents=True, exist_ok=True)
     OUT_SHOWCASE.write_text(json.dumps(showcase, indent=2))
     print(f"Saved {OUT_SHOWCASE}", flush=True)
 

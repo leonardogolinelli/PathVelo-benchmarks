@@ -114,6 +114,7 @@ def main():
 
     cur = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     cur["regvelo_official_hard_grn"] = res_off
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(cur, indent=2))
     print(f"Updated {OUT_JSON}", flush=True)
 

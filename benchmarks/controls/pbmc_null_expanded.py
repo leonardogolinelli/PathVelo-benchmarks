@@ -198,6 +198,7 @@ def main():
         )
 
     results["runtime_s"] = round(time.time() - t0, 1)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(results, indent=2))
     print(f"\nSaved {OUT} in {results['runtime_s']}s", flush=True)
 

@@ -105,6 +105,15 @@ def _fmt_row(method: str, m: dict, kind: str) -> str:
 
 
 def main():
+    import argparse
+
+    argparse.ArgumentParser(
+        description=(
+            "Aggregate Stage-1 velocity .npz outputs across all benchmark datasets "
+            "into $PATHVELO_BENCH_ROOT/results/baselines/stage1_all_summary.json."
+        )
+    ).parse_args()
+
     summary: dict = {}
     for name in DATASETS:
         d = OUT_DIR / name

@@ -128,6 +128,7 @@ def main():
         out["common_19"][vname] = _eval_subset(df_dep, gt_df, set(common19_kos))
         print(f"{vname:<36} 19-KO pig_rho={out['common_19'][vname]['pigment_spearman']:+.3f} mitf={out['common_19'][vname]['pigment_mitf_tfe_auroc']:.3f}", flush=True)
 
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2))
     print(f"Saved {OUT}", flush=True)
 

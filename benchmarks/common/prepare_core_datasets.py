@@ -24,8 +24,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-import scvelo as scv  # noqa: E402
-
 from benchmarks.common.paths import DATA_DIR  # noqa: E402
 
 CORE_SPECS: dict[str, tuple[str, Path]] = {
@@ -55,6 +53,8 @@ def main() -> None:
     )
     parser.add_argument("--force", action="store_true", help="Re-download even if present.")
     args = parser.parse_args()
+
+    import scvelo as scv
 
     selected = args.only or list(CORE_SPECS)
     for name in selected:

@@ -130,6 +130,7 @@ def _median_cosine(v1: np.ndarray, v2: np.ndarray) -> float:
 
 
 def _save(payload: dict) -> None:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2))
 
 

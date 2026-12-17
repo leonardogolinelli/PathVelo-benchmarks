@@ -19,7 +19,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-import pathvelo as pv  # noqa: E402
 from benchmarks.common.paths import GENE_SETS_DIR  # noqa: E402
 
 ENRICHR_LIBRARIES = [
@@ -57,6 +56,8 @@ def main() -> None:
         help="Re-download Enrichr libraries even if already present locally.",
     )
     args = parser.parse_args()
+
+    import pathvelo as pv
 
     GENE_SETS_DIR.mkdir(parents=True, exist_ok=True)
     for lib in ENRICHR_LIBRARIES:

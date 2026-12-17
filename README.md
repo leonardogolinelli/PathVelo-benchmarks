@@ -122,8 +122,9 @@ conda run -n pathvelo-gpu python benchmarks/controls/fairness_and_shuffled.py
 conda run -n pathvelo-gpu python benchmarks/controls/pbmc_null_expanded.py
 
 # 3. Metabolic-labeling head-to-head vs. Dynamo 1.4.1
-conda run -n velobench python benchmarks/labeling/run_dynamo.py
-conda run -n pathvelo-gpu python benchmarks/labeling/benchmark_labeling_matched.py
+conda run -n pathvelo-gpu python benchmarks/labeling/benchmark_labeling_matched.py --step pathvelo
+conda run -n velobench python benchmarks/labeling/benchmark_labeling_matched.py --step dynamo
+conda run -n pathvelo-gpu python benchmarks/labeling/benchmark_labeling_matched.py --step score
 
 # 4. Orthogonal residual gene-program & PCA/NMF benchmarks
 conda run -n pathvelo-gpu python benchmarks/residual/benchmark_residual_vs_pca_nmf.py

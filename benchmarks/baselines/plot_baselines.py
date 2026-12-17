@@ -638,8 +638,33 @@ def plot_stage3_labeling():
     print("Saved figures/v014_labeling_vs_dynamo.{png,pdf}")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    import argparse
+
+    argparse.ArgumentParser(
+        description=(
+            "Plot Stage-1 baseline, 89k atlas, and (if present) Stage-3 labeling "
+            "comparison figures into $PATHVELO_BENCH_ROOT/figures/."
+        )
+    ).parse_args()
+
+    FIG.mkdir(parents=True, exist_ok=True)
     if (RES / "stage1_all_summary.json").exists():
         plot_stage1()
         plot_atlas89k()
-    plot_stage3_labeling()
+    else:
+        print(f"Skipping Stage-1 plots: {RES / 'stage1_all_summary.json'} not found.", flush=True)
+
+    stage3_dyn = RES / "stage3_dynamo_summary.json"
+    stage3_ml = ROOT / "results/v014_upgrades_summary.json"
+    if stage3_dyn.exists() and stage3_ml.exists():
+        plot_stage3_labeling()
+    else:
+        print(
+            "Skipping Stage-3 labeling plot: prerequisite Stage-3 summary JSON(s) not found.",
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    main()

@@ -21,6 +21,7 @@ if str(_REPO_ROOT) not in _sys.path:
     _sys.path.insert(0, str(_REPO_ROOT))
 from benchmarks.common.paths import BENCH_ROOT as _BENCH_ROOT, SCRATCH_DIR as _SCRATCH_DIR  # noqa: E402
 
+import argparse
 import json
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -42,7 +43,6 @@ ROOT = _BENCH_ROOT
 RES = ROOT / "results"
 RES_BL = RES / "baselines"
 FIG = ROOT / "figures"
-FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -1006,9 +1006,45 @@ def make_fig6_residual():
     print("Saved figures/v015_residual_gp_benchmark.{pdf,png}")
 
 
-if __name__ == "__main__":
+REQUIRED_RESULTS = [
+    RES_BL / "stage1_all_summary.json",
+    RES_BL / "stage1_rescore_fixed_hodge.json",
+    RES / "phase2_fairness_and_shuffled.json",
+    RES / "phase2_pbmc_null_expanded.json",
+    RES / "phase2_labeling_matched_benchmark.json",
+    RES / "check1_crispr_per_ko.json",
+    RES / "check1_crispr_19ko_common.json",
+    RES / "perturb_biology_showcase.json",
+    RES / "phase2_pancreas_all68_clamps.json",
+    RES / "phase2_residual_fixed_benchmark.json",
+]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Render publication figures into $PATHVELO_BENCH_ROOT/figures/ from "
+            "saved benchmark JSON outputs produced by Steps 1-5 in README.md."
+        )
+    )
+    parser.parse_args()
+
+    missing = [p for p in REQUIRED_RESULTS if not p.exists()]
+    if missing:
+        rel = "\n".join(f"  - {p.relative_to(ROOT)}" for p in missing)
+        raise SystemExit(
+            f"Missing {len(missing)} required benchmark summary file(s) under {RES}:\n"
+            f"{rel}\n"
+            "Run Steps 1-5 in README.md before calling make_figures.py."
+        )
+
+    FIG.mkdir(parents=True, exist_ok=True)
     make_fig2_split()
     make_fig3_atlas89k()
     make_fig5_labeling()
     make_fig6_residual()
     make_fig7_perturbation()
+
+
+if __name__ == "__main__":
+    main()

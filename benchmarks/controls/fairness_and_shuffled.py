@@ -257,6 +257,7 @@ def main():
         "median_gene_vel_cos": round(float(np.median([v["gene_vel_cos_real_vs_shuf"] for v in shuffled_res.values()])), 4),
     }
 
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
         json.dumps(
             {
