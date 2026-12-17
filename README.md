@@ -41,7 +41,7 @@ development with PathVelo"*).
    conda run -n velobench-rgv pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/velobench-rgv.txt
    ```
 
-   *(CPU / macOS single-dataset smoke tests: the lockfiles above pin Linux CUDA wheels to reproduce the exact GPU benchmark environment. To smoke-test `PathVelo` + `scVelo` on CPU without CUDA wheels, install `PathVelo` with `"torch>=2.1"` CPU wheel + `pip install "pathvelo[examples]"` and run `python benchmarks/baselines/run_pathvelo.py --datasets pancreas` directly in that virtualenv.)*
+   *(CPU / macOS single-dataset smoke tests: the lockfiles above pin Linux CUDA wheels to reproduce the exact GPU benchmark environment. To smoke-test `PathVelo` + `scVelo` on CPU without CUDA wheels, install a `"torch>=2.1"` CPU wheel + `pip install "pathvelo[examples]" "pandas<3"` (`scvelo 0.3.4`'s dynamical mode requires `pandas<3`), run `prepare_core_datasets.py --only pancreas` and `prepare_gene_sets.py`, then run `python benchmarks/baselines/run_pathvelo.py --datasets pancreas` directly in that virtualenv.)*
 
 2. Download all public benchmark datasets and assemble gene-set panels into the
    benchmark working directory (defaults to the repo root, or override with
