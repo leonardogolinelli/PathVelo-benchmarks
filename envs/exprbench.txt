@@ -1,0 +1,17 @@
+# Isolated environment for PathVelo mode="expression" atlas integration & query-mapping peers
+# (scvi-tools, scArches / expiMap, scib-metrics).
+# Install with:
+#   conda create -n exprbench python=3.11 -y
+#   conda run -n exprbench pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/exprbench.txt
+torch==2.5.1+cu121
+anndata==0.12.19
+scanpy==1.11.5
+scvi-tools==1.4.2
+scArches==0.6.1
+scib-metrics==0.5.10
+lightning==2.6.6
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.9.1
+gdown>=5.2.0
