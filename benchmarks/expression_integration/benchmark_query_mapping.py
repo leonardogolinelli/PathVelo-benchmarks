@@ -150,36 +150,73 @@ def _eval_query_metrics(
             )
 
     if scenario in ("immune_to_kang_ifn", "kang_unbatched_ref") and program_names:
-        ifn_idx = [
+        all_ifn = [i for i, n in enumerate(program_names) if "interferon" in n.lower()]
+        ab_exact = [
+            i
+            for i, n in enumerate(program_names)
+            if n.lower() == "interferon alpha beta signaling"
+        ]
+        ab_idx = ab_exact or [
             i
             for i, n in enumerate(program_names)
             if "interferon alpha beta" in n.lower()
         ]
-        if ifn_idx:
-            p = ifn_idx[0]
+        if all_ifn:
             if scenario == "immune_to_kang_ifn":
                 stim = qry_bt == "kang_stim"
                 ctrl = qry_bt == "kang_ctrl"
-                out["ifn_d_all"] = round(_cohen_d(qry_z[stim, p], qry_z[ctrl, p]), 3)
                 mono = np.array(
                     ["cd14" in c.lower() and "mono" in c.lower() for c in qry_ct]
                 )
-                if int((mono & stim).sum()) >= 10 and int((mono & ctrl).sum()) >= 10:
-                    out["ifn_d_cd14_mono"] = round(
-                        _cohen_d(qry_z[mono & stim, p], qry_z[mono & ctrl, p]), 3
+                have_mono = (
+                    int((mono & stim).sum()) >= 10 and int((mono & ctrl).sum()) >= 10
+                )
+                d_all_map = {
+                    p: _cohen_d(qry_z[stim, p], qry_z[ctrl, p]) for p in all_ifn
+                }
+                best_p = max(all_ifn, key=lambda p: abs(d_all_map[p]))
+                out["ifn_best_abs_d"] = round(abs(d_all_map[best_p]), 3)
+                if have_mono:
+                    out["ifn_best_abs_d_cd14_mono"] = round(
+                        abs(
+                            _cohen_d(
+                                qry_z[mono & stim, best_p], qry_z[mono & ctrl, best_p]
+                            )
+                        ),
+                        3,
                     )
+                if ab_idx:
+                    p_ab = ab_idx[0]
+                    out["ifn_ab_signed_d"] = round(d_all_map[p_ab], 3)
+                    if have_mono:
+                        out["ifn_ab_signed_d_cd14_mono"] = round(
+                            _cohen_d(
+                                qry_z[mono & stim, p_ab], qry_z[mono & ctrl, p_ab]
+                            ),
+                            3,
+                        )
             else:
-                out["ifn_d_all"] = round(_cohen_d(qry_z[:, p], ref_z[:, p]), 3)
                 mono_q = np.array(
                     ["cd14" in c.lower() and "mono" in c.lower() for c in qry_ct]
                 )
                 mono_r = np.array(
                     ["cd14" in c.lower() and "mono" in c.lower() for c in ref_ct]
                 )
-                if int(mono_q.sum()) >= 10 and int(mono_r.sum()) >= 10:
-                    out["ifn_d_cd14_mono"] = round(
-                        _cohen_d(qry_z[mono_q, p], ref_z[mono_r, p]), 3
+                have_mono = int(mono_q.sum()) >= 10 and int(mono_r.sum()) >= 10
+                d_all_map = {p: _cohen_d(qry_z[:, p], ref_z[:, p]) for p in all_ifn}
+                best_p = max(all_ifn, key=lambda p: abs(d_all_map[p]))
+                out["ifn_best_abs_d"] = round(abs(d_all_map[best_p]), 3)
+                if have_mono:
+                    out["ifn_best_abs_d_cd14_mono"] = round(
+                        abs(_cohen_d(qry_z[mono_q, best_p], ref_z[mono_r, best_p])), 3
                     )
+                if ab_idx:
+                    p_ab = ab_idx[0]
+                    out["ifn_ab_signed_d"] = round(d_all_map[p_ab], 3)
+                    if have_mono:
+                        out["ifn_ab_signed_d_cd14_mono"] = round(
+                            _cohen_d(qry_z[mono_q, p_ab], ref_z[mono_r, p_ab]), 3
+                        )
     return out
 
 
@@ -847,7 +884,9 @@ def _aggregate(scenarios: list[str], work_dir: Path, out_dir: Path) -> None:
                 "macro_f1_mean",
                 "q2r_frac_mean",
                 "q_ilisi_mean",
-                "ifn_d_all_mean",
+                "ifn_best_abs_d_mean",
+                "ifn_best_abs_d_cd14_mono_mean",
+                "ifn_ab_signed_d_mean",
                 "smarter_acc_mean",
                 "qry_t_s_mean",
             )

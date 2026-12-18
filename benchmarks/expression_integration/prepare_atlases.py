@@ -1,7 +1,7 @@
 """Download and validate public human scRNA-seq atlases for mode='expression' benchmarks.
 
 Downloads up to four canonical public datasets into `$PATHVELO_BENCH_ROOT/data/expression/`:
-  1. `pbmc_immune_atlas.h5ad`  — scIB Human Immune Atlas (33,506 cells, 10 batches, 16 cell types)
+  1. `Immune_ALL_human.h5ad`   — scIB Human Immune Atlas (33,506 cells, 10 batches, 16 cell types)
   2. `human_pancreas_norm_complexBatch.h5ad` — scIB Adult Human Pancreas (16,382 cells, 9 batches, 14 cell types)
   3. `Lung_atlas_public.h5ad`  — scIB Human Lung Atlas (32,472 cells, 16 batches, 17 cell types)
   4. `kang_tutorial.h5ad`      — Kang et al. 2018 IFN-beta PBMCs (13,576 cells, ctrl/stim, 8 cell types)

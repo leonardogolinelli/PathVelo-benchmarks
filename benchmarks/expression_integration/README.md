@@ -39,9 +39,9 @@ conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_int
     --peer-python "$PEER_PY" --export-references
 ```
 
-Passing `--export-references` additionally exports compact (~5 MB, no cell data) pretrained
+Passing `--export-references` additionally exports compact (~10–15 MB, no cell data) pretrained
 reference checkpoints under `results/expression_integration/references/` with embedded
-upstream dataset citations in `license_metadata`.
+upstream dataset citations and license fields in `license_metadata`.
 
 ## 3. 3-Seed Query-to-Reference Mapping Benchmark (`benchmark_query_mapping.py`)
 
@@ -58,11 +58,14 @@ conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_que
 
 ## 4. Kang 2018 IFN-$\beta$ Interpretability, Held-Out ISG Recovery & Shuffled Control (`benchmark_kang_ifn.py`)
 
-Evaluates three conditions over seeds `0, 1, 2`:
-1. Full Reactome `mode="expression"` differential pathway ranking (`pv.tl.differential`)
-2. All Reactome Interferon programs held out from the mask + `fit_residual_programs("auto")`
-   de novo orthogonal ISG recovery
-3. Size- and overlap-matched `mask_shuffled` negative control (`pv.pp.shuffle_gene_programs`)
+Evaluates two bundled offline gene-set panels over seeds `0, 1, 2`:
+1. **Reactome (`465` programs):** full `mode="expression"` differential pathway ranking
+   (`pv.tl.differential`) vs. size- and overlap-matched `mask_shuffled` control
+   (`pv.pp.shuffle_gene_programs`).
+2. **MSigDB Hallmark (`47` non-hierarchical programs):** full `mode="expression"` vs.
+   held-out IFN (`Interferon Alpha Response` + `Interferon Gamma Response` removed while
+   retaining the exact same HVGs) + `fit_residual_programs("auto")` de novo orthogonal ISG
+   recovery vs. `mask_shuffled` negative control.
 
 ```bash
 conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_kang_ifn.py --seeds 0 1 2

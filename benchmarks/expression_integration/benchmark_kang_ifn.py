@@ -194,26 +194,25 @@ def _eval_panel_full_and_shuffled(
             z_res = np.asarray(res_ho["latent"], dtype=np.float32)
 
             best_k = None
-            best_score = -1.0
+            best_d = -1.0
             best_rec = None
             best_corr = 0.0
-            best_d = 0.0
             best_mono_d = 0.0
+            # Select the perturbation-responsive residual strictly unsupervisedly w.r.t.
+            # gene labels (max |Cohen's d(stim, ctrl)|; no gene-set AUROC peeking).
             for k in range(n_res):
-                rec_k = _gene_recovery(var_names, w_res[:, k], target_genes)
-                c_val = _abs_corr(z_res[:, k], z_star)
                 d_val = abs(_cohen_d(z_res[is_stim, k], z_res[is_ctrl, k]))
-                score = (rec_k["auroc"] or 0.0) + c_val
-                if score > best_score:
-                    best_score = score
-                    best_k = k
-                    best_rec = rec_k
-                    best_corr = c_val
+                if d_val > best_d:
                     best_d = d_val
+                    best_k = k
+                    best_rec = _gene_recovery(var_names, w_res[:, k], target_genes)
+                    best_corr = _abs_corr(z_res[:, k], z_star)
                     mono = ct == "CD14+ Monocytes"
                     best_mono_d = abs(
                         _cohen_d(z_res[mono & is_stim, k], z_res[mono & is_ctrl, k])
                     )
+            if best_k is None:
+                best_d = 0.0
 
             ho_rec = {
                 "runtime_s": round(rt_ho, 2),

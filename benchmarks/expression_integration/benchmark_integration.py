@@ -187,9 +187,14 @@ def _run_pathvelo_seed(
         export_ref_dir.mkdir(parents=True, exist_ok=True)
         lic = {
             "atlas": atlas,
-            "pathway_panel": "Reactome_2022_offline",
+            "pathway_panel": "Reactome_Pathways_2024",
             "pathvelo_version": pv.__version__,
-            "model_weights_license": "MIT",
+            "code_license": "MIT",
+            "pathway_panel_license": "CC0 1.0",
+            "training_data_terms": (
+                "Upstream scIB Figshare (doi:10.6084/m9.figshare.12420968.v8) "
+                "& primary study terms; citation required."
+            ),
             "training_data_citation": str(spec["citation"]),
             "training_data_url": str(spec["url"]),
             "contains_cell_data": False,

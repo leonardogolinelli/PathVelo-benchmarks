@@ -1,11 +1,13 @@
 # Isolated environment for PathVelo mode="expression" atlas integration & query-mapping peers
 # (scvi-tools, scArches / expiMap, scib-metrics).
+# Note: benchmark runs used scanpy 1.11.5 (PCA/HVG only); scanpy>=1.12 is recommended if
+# running interactive `sc.pp.neighbors()` alongside scipy>=1.17 / scikit-learn>=1.9.
 # Install with:
 #   conda create -n exprbench python=3.11 -y
 #   conda run -n exprbench pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/exprbench.txt
 torch==2.5.1+cu121
 anndata==0.12.19
-scanpy==1.11.5
+scanpy>=1.12,<1.13
 scvi-tools==1.4.2
 scArches==0.6.1
 scib-metrics==0.5.10
