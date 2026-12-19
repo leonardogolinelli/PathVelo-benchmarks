@@ -1,0 +1,1321 @@
+{
+  "atlases": [
+    "immune",
+    "pancreas",
+    "lung"
+  ],
+  "per_atlas_mean_sd": {
+    "immune": {
+      "unintegrated_pca": {
+        "Isolated labels": {
+          "mean": 0.6506,
+          "sd": 0.0
+        },
+        "KMeans NMI": {
+          "mean": 0.6791,
+          "sd": 0.0
+        },
+        "KMeans ARI": {
+          "mean": 0.4539,
+          "sd": 0.0
+        },
+        "Silhouette label": {
+          "mean": 0.5821,
+          "sd": 0.0
+        },
+        "cLISI": {
+          "mean": 0.9997,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.5006,
+          "sd": 0.0
+        },
+        "iLISI": {
+          "mean": 0.0213,
+          "sd": 0.0
+        },
+        "KBET": {
+          "mean": 0.0713,
+          "sd": 0.0
+        },
+        "Graph connectivity": {
+          "mean": 0.7435,
+          "sd": 0.0
+        },
+        "PCR comparison": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "Batch correction": {
+          "mean": 0.2674,
+          "sd": 0.0
+        },
+        "Bio conservation": {
+          "mean": 0.6731,
+          "sd": 0.0
+        },
+        "Total": {
+          "mean": 0.5108,
+          "sd": 0.0
+        }
+      },
+      "pathvelo": {
+        "Isolated labels": {
+          "mean": 0.5966,
+          "sd": 0.001
+        },
+        "KMeans NMI": {
+          "mean": 0.7151,
+          "sd": 0.0028
+        },
+        "KMeans ARI": {
+          "mean": 0.4612,
+          "sd": 0.0065
+        },
+        "Silhouette label": {
+          "mean": 0.568,
+          "sd": 0.0018
+        },
+        "cLISI": {
+          "mean": 0.9954,
+          "sd": 0.0001
+        },
+        "BRAS": {
+          "mean": 0.802,
+          "sd": 0.0005
+        },
+        "iLISI": {
+          "mean": 0.1772,
+          "sd": 0.0006
+        },
+        "KBET": {
+          "mean": 0.1559,
+          "sd": 0.0057
+        },
+        "Graph connectivity": {
+          "mean": 0.769,
+          "sd": 0.0086
+        },
+        "PCR comparison": {
+          "mean": 0.7872,
+          "sd": 0.0036
+        },
+        "Batch correction": {
+          "mean": 0.5383,
+          "sd": 0.0027
+        },
+        "Bio conservation": {
+          "mean": 0.6673,
+          "sd": 0.0023
+        },
+        "Total": {
+          "mean": 0.6157,
+          "sd": 0.0004
+        },
+        "wall_seconds": {
+          "mean": 209.38,
+          "sd": 2.9527
+        },
+        "peak_vram_mb": {
+          "mean": 414.5,
+          "sd": 7.6368
+        },
+        "programs_in_use": {
+          "mean": 90.6667,
+          "sd": 3.0912
+        }
+      },
+      "pathvelo_unbatched": {
+        "Isolated labels": {
+          "mean": 0.5985,
+          "sd": 0.0014
+        },
+        "KMeans NMI": {
+          "mean": 0.6501,
+          "sd": 0.0208
+        },
+        "KMeans ARI": {
+          "mean": 0.4187,
+          "sd": 0.0332
+        },
+        "Silhouette label": {
+          "mean": 0.535,
+          "sd": 0.0011
+        },
+        "cLISI": {
+          "mean": 0.9951,
+          "sd": 0.0002
+        },
+        "BRAS": {
+          "mean": 0.7325,
+          "sd": 0.0032
+        },
+        "iLISI": {
+          "mean": 0.0691,
+          "sd": 0.0003
+        },
+        "KBET": {
+          "mean": 0.1339,
+          "sd": 0.0069
+        },
+        "Graph connectivity": {
+          "mean": 0.7634,
+          "sd": 0.0053
+        },
+        "PCR comparison": {
+          "mean": 0.2653,
+          "sd": 0.0086
+        },
+        "Batch correction": {
+          "mean": 0.3929,
+          "sd": 0.0026
+        },
+        "Bio conservation": {
+          "mean": 0.6395,
+          "sd": 0.011
+        },
+        "Total": {
+          "mean": 0.5408,
+          "sd": 0.0072
+        },
+        "wall_seconds": {
+          "mean": 121.01,
+          "sd": 4.5609
+        },
+        "peak_vram_mb": {
+          "mean": 419.8,
+          "sd": 0.0
+        },
+        "programs_in_use": {
+          "mean": 105.3333,
+          "sd": 1.6997
+        }
+      },
+      "expimap": {
+        "Isolated labels": {
+          "mean": 0.6128,
+          "sd": 0.0025
+        },
+        "KMeans NMI": {
+          "mean": 0.7006,
+          "sd": 0.0122
+        },
+        "KMeans ARI": {
+          "mean": 0.4671,
+          "sd": 0.0267
+        },
+        "Silhouette label": {
+          "mean": 0.5741,
+          "sd": 0.0016
+        },
+        "cLISI": {
+          "mean": 0.9968,
+          "sd": 0.0007
+        },
+        "BRAS": {
+          "mean": 0.7487,
+          "sd": 0.0038
+        },
+        "iLISI": {
+          "mean": 0.1073,
+          "sd": 0.0012
+        },
+        "KBET": {
+          "mean": 0.1006,
+          "sd": 0.0045
+        },
+        "Graph connectivity": {
+          "mean": 0.8591,
+          "sd": 0.0092
+        },
+        "PCR comparison": {
+          "mean": 0.8425,
+          "sd": 0.0014
+        },
+        "Batch correction": {
+          "mean": 0.5316,
+          "sd": 0.0018
+        },
+        "Bio conservation": {
+          "mean": 0.6703,
+          "sd": 0.0078
+        },
+        "Total": {
+          "mean": 0.6148,
+          "sd": 0.0041
+        },
+        "wall_seconds": {
+          "mean": 191.3533,
+          "sd": 9.6423
+        },
+        "peak_vram_mb": {
+          "mean": 92.9,
+          "sd": 0.0
+        }
+      },
+      "scvi": {
+        "Isolated labels": {
+          "mean": 0.6402,
+          "sd": 0.0044
+        },
+        "KMeans NMI": {
+          "mean": 0.7129,
+          "sd": 0.0028
+        },
+        "KMeans ARI": {
+          "mean": 0.4751,
+          "sd": 0.0328
+        },
+        "Silhouette label": {
+          "mean": 0.5606,
+          "sd": 0.002
+        },
+        "cLISI": {
+          "mean": 0.9977,
+          "sd": 0.0001
+        },
+        "BRAS": {
+          "mean": 0.7524,
+          "sd": 0.0039
+        },
+        "iLISI": {
+          "mean": 0.2111,
+          "sd": 0.0016
+        },
+        "KBET": {
+          "mean": 0.2,
+          "sd": 0.0135
+        },
+        "Graph connectivity": {
+          "mean": 0.8852,
+          "sd": 0.0125
+        },
+        "PCR comparison": {
+          "mean": 0.7854,
+          "sd": 0.0049
+        },
+        "Batch correction": {
+          "mean": 0.5668,
+          "sd": 0.0052
+        },
+        "Bio conservation": {
+          "mean": 0.6773,
+          "sd": 0.0069
+        },
+        "Total": {
+          "mean": 0.6331,
+          "sd": 0.0038
+        },
+        "wall_seconds": {
+          "mean": 166.7767,
+          "sd": 8.814
+        },
+        "peak_vram_mb": {
+          "mean": 55.4,
+          "sd": 0.0
+        }
+      }
+    },
+    "pancreas": {
+      "unintegrated_pca": {
+        "Isolated labels": {
+          "mean": 0.6312,
+          "sd": 0.0
+        },
+        "KMeans NMI": {
+          "mean": 0.7399,
+          "sd": 0.0
+        },
+        "KMeans ARI": {
+          "mean": 0.59,
+          "sd": 0.0
+        },
+        "Silhouette label": {
+          "mean": 0.6109,
+          "sd": 0.0
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.504,
+          "sd": 0.0
+        },
+        "iLISI": {
+          "mean": 0.0016,
+          "sd": 0.0
+        },
+        "KBET": {
+          "mean": 0.1731,
+          "sd": 0.0
+        },
+        "Graph connectivity": {
+          "mean": 0.9022,
+          "sd": 0.0
+        },
+        "PCR comparison": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "Batch correction": {
+          "mean": 0.3162,
+          "sd": 0.0
+        },
+        "Bio conservation": {
+          "mean": 0.7144,
+          "sd": 0.0
+        },
+        "Total": {
+          "mean": 0.5551,
+          "sd": 0.0
+        }
+      },
+      "pathvelo": {
+        "Isolated labels": {
+          "mean": 0.6372,
+          "sd": 0.0235
+        },
+        "KMeans NMI": {
+          "mean": 0.7585,
+          "sd": 0.0151
+        },
+        "KMeans ARI": {
+          "mean": 0.5649,
+          "sd": 0.0636
+        },
+        "Silhouette label": {
+          "mean": 0.6214,
+          "sd": 0.0042
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.7732,
+          "sd": 0.0053
+        },
+        "iLISI": {
+          "mean": 0.0686,
+          "sd": 0.0054
+        },
+        "KBET": {
+          "mean": 0.2883,
+          "sd": 0.0309
+        },
+        "Graph connectivity": {
+          "mean": 0.815,
+          "sd": 0.0145
+        },
+        "PCR comparison": {
+          "mean": 0.7933,
+          "sd": 0.0021
+        },
+        "Batch correction": {
+          "mean": 0.5477,
+          "sd": 0.0026
+        },
+        "Bio conservation": {
+          "mean": 0.7164,
+          "sd": 0.0191
+        },
+        "Total": {
+          "mean": 0.6489,
+          "sd": 0.0108
+        },
+        "wall_seconds": {
+          "mean": 102.8067,
+          "sd": 0.2414
+        },
+        "peak_vram_mb": {
+          "mean": 288.5,
+          "sd": 0.0
+        },
+        "programs_in_use": {
+          "mean": 113.0,
+          "sd": 2.9439
+        },
+        "smarter_acc": {
+          "mean": 0.9975,
+          "sd": 0.0003
+        },
+        "smarter_exo_leak": {
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      },
+      "pathvelo_unbatched": {
+        "Isolated labels": {
+          "mean": 0.6351,
+          "sd": 0.0044
+        },
+        "KMeans NMI": {
+          "mean": 0.7101,
+          "sd": 0.0053
+        },
+        "KMeans ARI": {
+          "mean": 0.4775,
+          "sd": 0.0175
+        },
+        "Silhouette label": {
+          "mean": 0.5297,
+          "sd": 0.001
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.7126,
+          "sd": 0.0009
+        },
+        "iLISI": {
+          "mean": 0.01,
+          "sd": 0.0002
+        },
+        "KBET": {
+          "mean": 0.2776,
+          "sd": 0.0038
+        },
+        "Graph connectivity": {
+          "mean": 0.8286,
+          "sd": 0.0047
+        },
+        "PCR comparison": {
+          "mean": 0.1593,
+          "sd": 0.0059
+        },
+        "Batch correction": {
+          "mean": 0.3976,
+          "sd": 0.0017
+        },
+        "Bio conservation": {
+          "mean": 0.6705,
+          "sd": 0.0053
+        },
+        "Total": {
+          "mean": 0.5613,
+          "sd": 0.0027
+        },
+        "wall_seconds": {
+          "mean": 61.4333,
+          "sd": 0.1721
+        },
+        "peak_vram_mb": {
+          "mean": 288.3,
+          "sd": 0.0
+        },
+        "programs_in_use": {
+          "mean": 126.6667,
+          "sd": 0.9428
+        },
+        "smarter_acc": {
+          "mean": 0.9942,
+          "sd": 0.0003
+        },
+        "smarter_exo_leak": {
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      },
+      "expimap": {
+        "Isolated labels": {
+          "mean": 0.6278,
+          "sd": 0.0178
+        },
+        "KMeans NMI": {
+          "mean": 0.7455,
+          "sd": 0.0272
+        },
+        "KMeans ARI": {
+          "mean": 0.5466,
+          "sd": 0.0796
+        },
+        "Silhouette label": {
+          "mean": 0.6301,
+          "sd": 0.0037
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.717,
+          "sd": 0.0177
+        },
+        "iLISI": {
+          "mean": 0.0655,
+          "sd": 0.004
+        },
+        "KBET": {
+          "mean": 0.2744,
+          "sd": 0.0374
+        },
+        "Graph connectivity": {
+          "mean": 0.8673,
+          "sd": 0.0003
+        },
+        "PCR comparison": {
+          "mean": 0.6772,
+          "sd": 0.0681
+        },
+        "Batch correction": {
+          "mean": 0.5203,
+          "sd": 0.0252
+        },
+        "Bio conservation": {
+          "mean": 0.71,
+          "sd": 0.0178
+        },
+        "Total": {
+          "mean": 0.6341,
+          "sd": 0.0195
+        },
+        "wall_seconds": {
+          "mean": 95.4033,
+          "sd": 20.5034
+        },
+        "peak_vram_mb": {
+          "mean": 88.0,
+          "sd": 0.1414
+        },
+        "smarter_acc": {
+          "mean": 0.9779,
+          "sd": 0.0038
+        },
+        "smarter_exo_leak": {
+          "mean": 0.0034,
+          "sd": 0.0005
+        }
+      },
+      "scvi": {
+        "Isolated labels": {
+          "mean": 0.7482,
+          "sd": 0.0175
+        },
+        "KMeans NMI": {
+          "mean": 0.7275,
+          "sd": 0.0146
+        },
+        "KMeans ARI": {
+          "mean": 0.4989,
+          "sd": 0.0488
+        },
+        "Silhouette label": {
+          "mean": 0.5874,
+          "sd": 0.0036
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.7391,
+          "sd": 0.0113
+        },
+        "iLISI": {
+          "mean": 0.173,
+          "sd": 0.0086
+        },
+        "KBET": {
+          "mean": 0.3647,
+          "sd": 0.043
+        },
+        "Graph connectivity": {
+          "mean": 0.8935,
+          "sd": 0.0047
+        },
+        "PCR comparison": {
+          "mean": 0.7527,
+          "sd": 0.0211
+        },
+        "Batch correction": {
+          "mean": 0.5846,
+          "sd": 0.0118
+        },
+        "Bio conservation": {
+          "mean": 0.7124,
+          "sd": 0.015
+        },
+        "Total": {
+          "mean": 0.6613,
+          "sd": 0.012
+        },
+        "wall_seconds": {
+          "mean": 124.39,
+          "sd": 14.961
+        },
+        "peak_vram_mb": {
+          "mean": 55.3,
+          "sd": 0.0
+        },
+        "smarter_acc": {
+          "mean": 0.9835,
+          "sd": 0.0014
+        },
+        "smarter_exo_leak": {
+          "mean": 0.0051,
+          "sd": 0.0003
+        }
+      }
+    },
+    "lung": {
+      "unintegrated_pca": {
+        "Isolated labels": {
+          "mean": 0.5647,
+          "sd": 0.0
+        },
+        "KMeans NMI": {
+          "mean": 0.7092,
+          "sd": 0.0
+        },
+        "KMeans ARI": {
+          "mean": 0.518,
+          "sd": 0.0
+        },
+        "Silhouette label": {
+          "mean": 0.5689,
+          "sd": 0.0
+        },
+        "cLISI": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.524,
+          "sd": 0.0
+        },
+        "iLISI": {
+          "mean": 0.0094,
+          "sd": 0.0
+        },
+        "KBET": {
+          "mean": 0.2271,
+          "sd": 0.0
+        },
+        "Graph connectivity": {
+          "mean": 0.8019,
+          "sd": 0.0
+        },
+        "PCR comparison": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "Batch correction": {
+          "mean": 0.3125,
+          "sd": 0.0
+        },
+        "Bio conservation": {
+          "mean": 0.6722,
+          "sd": 0.0
+        },
+        "Total": {
+          "mean": 0.5283,
+          "sd": 0.0
+        }
+      },
+      "pathvelo": {
+        "Isolated labels": {
+          "mean": 0.6632,
+          "sd": 0.02
+        },
+        "KMeans NMI": {
+          "mean": 0.6667,
+          "sd": 0.007
+        },
+        "KMeans ARI": {
+          "mean": 0.4495,
+          "sd": 0.0104
+        },
+        "Silhouette label": {
+          "mean": 0.5491,
+          "sd": 0.0108
+        },
+        "cLISI": {
+          "mean": 0.9963,
+          "sd": 0.0006
+        },
+        "BRAS": {
+          "mean": 0.7628,
+          "sd": 0.0062
+        },
+        "iLISI": {
+          "mean": 0.074,
+          "sd": 0.0033
+        },
+        "KBET": {
+          "mean": 0.3088,
+          "sd": 0.0057
+        },
+        "Graph connectivity": {
+          "mean": 0.5802,
+          "sd": 0.01
+        },
+        "PCR comparison": {
+          "mean": 0.7627,
+          "sd": 0.0059
+        },
+        "Batch correction": {
+          "mean": 0.4977,
+          "sd": 0.0029
+        },
+        "Bio conservation": {
+          "mean": 0.665,
+          "sd": 0.0071
+        },
+        "Total": {
+          "mean": 0.5981,
+          "sd": 0.0053
+        },
+        "wall_seconds": {
+          "mean": 202.0333,
+          "sd": 0.4349
+        },
+        "peak_vram_mb": {
+          "mean": 411.8,
+          "sd": 0.0
+        },
+        "programs_in_use": {
+          "mean": 48.6667,
+          "sd": 2.4944
+        }
+      },
+      "pathvelo_unbatched": {
+        "Isolated labels": {
+          "mean": 0.5438,
+          "sd": 0.0021
+        },
+        "KMeans NMI": {
+          "mean": 0.6536,
+          "sd": 0.0025
+        },
+        "KMeans ARI": {
+          "mean": 0.4323,
+          "sd": 0.0032
+        },
+        "Silhouette label": {
+          "mean": 0.5347,
+          "sd": 0.0003
+        },
+        "cLISI": {
+          "mean": 0.998,
+          "sd": 0.0
+        },
+        "BRAS": {
+          "mean": 0.7351,
+          "sd": 0.0018
+        },
+        "iLISI": {
+          "mean": 0.0274,
+          "sd": 0.0005
+        },
+        "KBET": {
+          "mean": 0.248,
+          "sd": 0.0052
+        },
+        "Graph connectivity": {
+          "mean": 0.7216,
+          "sd": 0.0132
+        },
+        "PCR comparison": {
+          "mean": 0.3432,
+          "sd": 0.0034
+        },
+        "Batch correction": {
+          "mean": 0.4151,
+          "sd": 0.0032
+        },
+        "Bio conservation": {
+          "mean": 0.6325,
+          "sd": 0.0014
+        },
+        "Total": {
+          "mean": 0.5455,
+          "sd": 0.0021
+        },
+        "wall_seconds": {
+          "mean": 120.6567,
+          "sd": 0.5496
+        },
+        "peak_vram_mb": {
+          "mean": 411.2333,
+          "sd": 0.5185
+        },
+        "programs_in_use": {
+          "mean": 86.3333,
+          "sd": 2.6247
+        }
+      },
+      "expimap": {
+        "Isolated labels": {
+          "mean": 0.5649,
+          "sd": 0.0016
+        },
+        "KMeans NMI": {
+          "mean": 0.6824,
+          "sd": 0.0074
+        },
+        "KMeans ARI": {
+          "mean": 0.4999,
+          "sd": 0.0242
+        },
+        "Silhouette label": {
+          "mean": 0.5581,
+          "sd": 0.0009
+        },
+        "cLISI": {
+          "mean": 0.997,
+          "sd": 0.0001
+        },
+        "BRAS": {
+          "mean": 0.7858,
+          "sd": 0.0036
+        },
+        "iLISI": {
+          "mean": 0.0754,
+          "sd": 0.0012
+        },
+        "KBET": {
+          "mean": 0.2947,
+          "sd": 0.0099
+        },
+        "Graph connectivity": {
+          "mean": 0.8736,
+          "sd": 0.0086
+        },
+        "PCR comparison": {
+          "mean": 0.8399,
+          "sd": 0.0092
+        },
+        "Batch correction": {
+          "mean": 0.5739,
+          "sd": 0.0054
+        },
+        "Bio conservation": {
+          "mean": 0.6605,
+          "sd": 0.0062
+        },
+        "Total": {
+          "mean": 0.6258,
+          "sd": 0.0058
+        },
+        "wall_seconds": {
+          "mean": 198.4633,
+          "sd": 24.2803
+        },
+        "peak_vram_mb": {
+          "mean": 89.5,
+          "sd": 0.0
+        }
+      },
+      "scvi": {
+        "Isolated labels": {
+          "mean": 0.6407,
+          "sd": 0.0126
+        },
+        "KMeans NMI": {
+          "mean": 0.5741,
+          "sd": 0.0072
+        },
+        "KMeans ARI": {
+          "mean": 0.3746,
+          "sd": 0.0166
+        },
+        "Silhouette label": {
+          "mean": 0.533,
+          "sd": 0.0025
+        },
+        "cLISI": {
+          "mean": 0.9891,
+          "sd": 0.0023
+        },
+        "BRAS": {
+          "mean": 0.8041,
+          "sd": 0.0019
+        },
+        "iLISI": {
+          "mean": 0.1265,
+          "sd": 0.003
+        },
+        "KBET": {
+          "mean": 0.3494,
+          "sd": 0.0014
+        },
+        "Graph connectivity": {
+          "mean": 0.8951,
+          "sd": 0.0033
+        },
+        "PCR comparison": {
+          "mean": 0.8878,
+          "sd": 0.0049
+        },
+        "Batch correction": {
+          "mean": 0.6126,
+          "sd": 0.0018
+        },
+        "Bio conservation": {
+          "mean": 0.6223,
+          "sd": 0.0046
+        },
+        "Total": {
+          "mean": 0.6184,
+          "sd": 0.0021
+        },
+        "wall_seconds": {
+          "mean": 359.7733,
+          "sd": 3.5127
+        },
+        "peak_vram_mb": {
+          "mean": 55.4,
+          "sd": 0.0
+        }
+      }
+    }
+  },
+  "macro_mean_sd": {
+    "unintegrated_pca": {
+      "Isolated labels": {
+        "mean": 0.6155,
+        "sd": 0.0
+      },
+      "KMeans NMI": {
+        "mean": 0.7094,
+        "sd": 0.0
+      },
+      "KMeans ARI": {
+        "mean": 0.5206,
+        "sd": 0.0
+      },
+      "Silhouette label": {
+        "mean": 0.5873,
+        "sd": 0.0
+      },
+      "cLISI": {
+        "mean": 0.9999,
+        "sd": 0.0
+      },
+      "BRAS": {
+        "mean": 0.5095,
+        "sd": 0.0
+      },
+      "iLISI": {
+        "mean": 0.0108,
+        "sd": 0.0
+      },
+      "KBET": {
+        "mean": 0.1572,
+        "sd": 0.0
+      },
+      "Graph connectivity": {
+        "mean": 0.8159,
+        "sd": 0.0
+      },
+      "PCR comparison": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "Batch correction": {
+        "mean": 0.2987,
+        "sd": 0.0
+      },
+      "Bio conservation": {
+        "mean": 0.6865,
+        "sd": 0.0
+      },
+      "Total": {
+        "mean": 0.5314,
+        "sd": 0.0
+      }
+    },
+    "pathvelo": {
+      "Isolated labels": {
+        "mean": 0.6323,
+        "sd": 0.012
+      },
+      "KMeans NMI": {
+        "mean": 0.7134,
+        "sd": 0.0019
+      },
+      "KMeans ARI": {
+        "mean": 0.4919,
+        "sd": 0.0171
+      },
+      "Silhouette label": {
+        "mean": 0.5795,
+        "sd": 0.0044
+      },
+      "cLISI": {
+        "mean": 0.9972,
+        "sd": 0.0002
+      },
+      "BRAS": {
+        "mean": 0.7793,
+        "sd": 0.0015
+      },
+      "iLISI": {
+        "mean": 0.1066,
+        "sd": 0.0011
+      },
+      "KBET": {
+        "mean": 0.251,
+        "sd": 0.0089
+      },
+      "Graph connectivity": {
+        "mean": 0.7214,
+        "sd": 0.0068
+      },
+      "PCR comparison": {
+        "mean": 0.7811,
+        "sd": 0.0008
+      },
+      "Batch correction": {
+        "mean": 0.5279,
+        "sd": 0.0007
+      },
+      "Bio conservation": {
+        "mean": 0.6829,
+        "sd": 0.0042
+      },
+      "Total": {
+        "mean": 0.6209,
+        "sd": 0.0022
+      },
+      "wall_seconds": {
+        "mean": 171.4067,
+        "sd": 0.8481
+      },
+      "peak_vram_mb": {
+        "mean": 371.6,
+        "sd": 2.5456
+      },
+      "programs_in_use": {
+        "mean": 84.1111,
+        "sd": 2.6434
+      },
+      "smarter_acc": {
+        "mean": 0.9975,
+        "sd": 0.0003
+      },
+      "smarter_exo_leak": {
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    "pathvelo_unbatched": {
+      "Isolated labels": {
+        "mean": 0.5924,
+        "sd": 0.0016
+      },
+      "KMeans NMI": {
+        "mean": 0.6713,
+        "sd": 0.0087
+      },
+      "KMeans ARI": {
+        "mean": 0.4428,
+        "sd": 0.0161
+      },
+      "Silhouette label": {
+        "mean": 0.5332,
+        "sd": 0.0001
+      },
+      "cLISI": {
+        "mean": 0.9977,
+        "sd": 0.0001
+      },
+      "BRAS": {
+        "mean": 0.7267,
+        "sd": 0.0018
+      },
+      "iLISI": {
+        "mean": 0.0355,
+        "sd": 0.0002
+      },
+      "KBET": {
+        "mean": 0.2198,
+        "sd": 0.0028
+      },
+      "Graph connectivity": {
+        "mean": 0.7712,
+        "sd": 0.0041
+      },
+      "PCR comparison": {
+        "mean": 0.2559,
+        "sd": 0.0047
+      },
+      "Batch correction": {
+        "mean": 0.4019,
+        "sd": 0.0024
+      },
+      "Bio conservation": {
+        "mean": 0.6475,
+        "sd": 0.0052
+      },
+      "Total": {
+        "mean": 0.5492,
+        "sd": 0.0036
+      },
+      "wall_seconds": {
+        "mean": 101.0333,
+        "sd": 1.4992
+      },
+      "peak_vram_mb": {
+        "mean": 373.1111,
+        "sd": 0.1728
+      },
+      "programs_in_use": {
+        "mean": 106.1111,
+        "sd": 0.3143
+      },
+      "smarter_acc": {
+        "mean": 0.9942,
+        "sd": 0.0003
+      },
+      "smarter_exo_leak": {
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    "expimap": {
+      "Isolated labels": {
+        "mean": 0.6019,
+        "sd": 0.0066
+      },
+      "KMeans NMI": {
+        "mean": 0.7095,
+        "sd": 0.0073
+      },
+      "KMeans ARI": {
+        "mean": 0.5045,
+        "sd": 0.0217
+      },
+      "Silhouette label": {
+        "mean": 0.5874,
+        "sd": 0.0007
+      },
+      "cLISI": {
+        "mean": 0.9979,
+        "sd": 0.0002
+      },
+      "BRAS": {
+        "mean": 0.7505,
+        "sd": 0.0065
+      },
+      "iLISI": {
+        "mean": 0.0827,
+        "sd": 0.0013
+      },
+      "KBET": {
+        "mean": 0.2232,
+        "sd": 0.0083
+      },
+      "Graph connectivity": {
+        "mean": 0.8667,
+        "sd": 0.0022
+      },
+      "PCR comparison": {
+        "mean": 0.7865,
+        "sd": 0.0206
+      },
+      "Batch correction": {
+        "mean": 0.5419,
+        "sd": 0.0073
+      },
+      "Bio conservation": {
+        "mean": 0.6803,
+        "sd": 0.0055
+      },
+      "Total": {
+        "mean": 0.6249,
+        "sd": 0.0047
+      },
+      "wall_seconds": {
+        "mean": 161.74,
+        "sd": 1.987
+      },
+      "peak_vram_mb": {
+        "mean": 90.1333,
+        "sd": 0.0471
+      },
+      "smarter_acc": {
+        "mean": 0.9779,
+        "sd": 0.0038
+      },
+      "smarter_exo_leak": {
+        "mean": 0.0034,
+        "sd": 0.0005
+      }
+    },
+    "scvi": {
+      "Isolated labels": {
+        "mean": 0.6764,
+        "sd": 0.0014
+      },
+      "KMeans NMI": {
+        "mean": 0.6715,
+        "sd": 0.0041
+      },
+      "KMeans ARI": {
+        "mean": 0.4495,
+        "sd": 0.0254
+      },
+      "Silhouette label": {
+        "mean": 0.5603,
+        "sd": 0.0022
+      },
+      "cLISI": {
+        "mean": 0.9956,
+        "sd": 0.0008
+      },
+      "BRAS": {
+        "mean": 0.7652,
+        "sd": 0.0032
+      },
+      "iLISI": {
+        "mean": 0.1702,
+        "sd": 0.0043
+      },
+      "KBET": {
+        "mean": 0.3047,
+        "sd": 0.0144
+      },
+      "Graph connectivity": {
+        "mean": 0.8913,
+        "sd": 0.004
+      },
+      "PCR comparison": {
+        "mean": 0.8086,
+        "sd": 0.0097
+      },
+      "Batch correction": {
+        "mean": 0.588,
+        "sd": 0.0063
+      },
+      "Bio conservation": {
+        "mean": 0.6707,
+        "sd": 0.0061
+      },
+      "Total": {
+        "mean": 0.6376,
+        "sd": 0.0044
+      },
+      "wall_seconds": {
+        "mean": 216.98,
+        "sd": 6.1428
+      },
+      "peak_vram_mb": {
+        "mean": 55.3667,
+        "sd": 0.0
+      },
+      "smarter_acc": {
+        "mean": 0.9835,
+        "sd": 0.0014
+      },
+      "smarter_exo_leak": {
+        "mean": 0.0051,
+        "sd": 0.0003
+      }
+    }
+  }
+}

@@ -1,0 +1,684 @@
+{
+  "dataset": "Kang2018_IFNb_PBMC",
+  "pathvelo_version": "0.17.0",
+  "n_cells": 13576,
+  "reactome": {
+    "n_genes": 2000,
+    "n_programs": 465,
+    "summary": {
+      "n_seeds": 3,
+      "primary_term": "Interferon Signaling",
+      "full_primary_cohen_d": {
+        "mean": 3.4557,
+        "sd": 0.3728
+      },
+      "full_cd14_mono_d": {
+        "mean": 6.7223,
+        "sd": 1.5809
+      },
+      "full_rank_list": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_slot_abs_d": {
+        "mean": 0.9067,
+        "sd": 0.7591
+      },
+      "shuffled_top_slot_auroc": {
+        "mean": 0.524,
+        "sd": 0.0142
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 0,
+        "full": {
+          "runtime_s": 51.27,
+          "programs_in_use": 82,
+          "primary_term": "Interferon Signaling",
+          "primary_cohen_d": 2.937,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 4.496,
+            "CD16+ Monocytes": 4.141,
+            "DC": 4.915,
+            "CD4+ T cells": 2.695,
+            "CD8+ T cells": 2.86,
+            "B": 3.557,
+            "NK cells": 3.31
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Signaling",
+              "cohen_d": 2.937,
+              "padj": 0.0
+            },
+            {
+              "program": "Cytokine Signaling in Immune System",
+              "cohen_d": 2.025,
+              "padj": 0.0
+            },
+            {
+              "program": "Regulation of mRNA Stability by Proteins That Bind AU-rich Elements",
+              "cohen_d": -1.723,
+              "padj": 0.0
+            },
+            {
+              "program": "PKR-mediated Signaling",
+              "cohen_d": 1.712,
+              "padj": 0.0
+            },
+            {
+              "program": "Death Receptor Signaling",
+              "cohen_d": 1.684,
+              "padj": 0.0
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG20",
+            "ISG15",
+            "IFITM3",
+            "OASL",
+            "IFITM2",
+            "IFIT1",
+            "IFIT3",
+            "MT2A",
+            "GBP2",
+            "SOCS1"
+          ]
+        },
+        "heldout_residual": null,
+        "mask_shuffled": {
+          "runtime_s": 50.08,
+          "primary_slot_cohen_d": 0.101,
+          "primary_slot_rank_by_abs_d": 389,
+          "max_slot_abs_cohen_d": 3.457,
+          "top_slot_gene_recovery": {
+            "n_bg": 2000,
+            "n_target": 69,
+            "auroc": 0.5044,
+            "top50_hits": 3,
+            "ora_pval": 0.24699250850884377,
+            "top10_genes": [
+              "ISG15",
+              "UTP15",
+              "KCNA3",
+              "TRIM32",
+              "ZNF230",
+              "PTPN4",
+              "LYPD2",
+              "SNRNP27",
+              "CUL4B",
+              "UNKL"
+            ]
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "full": {
+          "runtime_s": 50.09,
+          "programs_in_use": 75,
+          "primary_term": "Interferon Signaling",
+          "primary_cohen_d": 3.633,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 7.658,
+            "CD16+ Monocytes": 6.085,
+            "DC": 8.278,
+            "CD4+ T cells": 3.853,
+            "CD8+ T cells": 3.592,
+            "B": 4.567,
+            "NK cells": 4.215
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Signaling",
+              "cohen_d": 3.633,
+              "padj": 0.0
+            },
+            {
+              "program": "Cytosolic Sensors of Pathogen-Associated DNA",
+              "cohen_d": 2.221,
+              "padj": 0.0
+            },
+            {
+              "program": "PKR-mediated Signaling",
+              "cohen_d": 1.849,
+              "padj": 0.0
+            },
+            {
+              "program": "Regulated Necrosis",
+              "cohen_d": 1.746,
+              "padj": 0.0
+            },
+            {
+              "program": "Cytokine Signaling in Immune System",
+              "cohen_d": 1.45,
+              "padj": 0.0
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG20",
+            "ISG15",
+            "IFIT3",
+            "IFIT1",
+            "IFITM3",
+            "IFITM2",
+            "MT2A",
+            "OASL",
+            "IFIT2",
+            "GBP2"
+          ]
+        },
+        "heldout_residual": null,
+        "mask_shuffled": {
+          "runtime_s": 48.71,
+          "primary_slot_cohen_d": 1.924,
+          "primary_slot_rank_by_abs_d": 3,
+          "max_slot_abs_cohen_d": 3.137,
+          "top_slot_gene_recovery": {
+            "n_bg": 2000,
+            "n_target": 69,
+            "auroc": 0.5299,
+            "top50_hits": 8,
+            "ora_pval": 0.00022459111120211344,
+            "top10_genes": [
+              "ISG15",
+              "IFIT3",
+              "ISG20",
+              "SOD2",
+              "PABPC1",
+              "IL4I1",
+              "CTSC",
+              "CTSL",
+              "ACTB",
+              "DEFB1"
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "full": {
+          "runtime_s": 49.7,
+          "programs_in_use": 73,
+          "primary_term": "Interferon Signaling",
+          "primary_cohen_d": 3.797,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 8.013,
+            "CD16+ Monocytes": 6.29,
+            "DC": 8.266,
+            "CD4+ T cells": 4.019,
+            "CD8+ T cells": 3.703,
+            "B": 4.699,
+            "NK cells": 4.28
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Signaling",
+              "cohen_d": 3.797,
+              "padj": 0.0
+            },
+            {
+              "program": "Cytosolic Sensors of Pathogen-Associated DNA",
+              "cohen_d": 2.405,
+              "padj": 0.0
+            },
+            {
+              "program": "Death Receptor Signaling",
+              "cohen_d": 1.765,
+              "padj": 0.0
+            },
+            {
+              "program": "PKR-mediated Signaling",
+              "cohen_d": 1.697,
+              "padj": 0.0
+            },
+            {
+              "program": "Cytokine Signaling in Immune System",
+              "cohen_d": 1.373,
+              "padj": 0.0
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG20",
+            "ISG15",
+            "IFIT3",
+            "IFIT1",
+            "IFITM3",
+            "IFITM2",
+            "MT2A",
+            "OASL",
+            "IFIT2",
+            "GBP2"
+          ]
+        },
+        "heldout_residual": null,
+        "mask_shuffled": {
+          "runtime_s": 50.58,
+          "primary_slot_cohen_d": 0.695,
+          "primary_slot_rank_by_abs_d": 67,
+          "max_slot_abs_cohen_d": 3.459,
+          "top_slot_gene_recovery": {
+            "n_bg": 2000,
+            "n_target": 69,
+            "auroc": 0.5377,
+            "top50_hits": 6,
+            "ora_pval": 0.006486078488394477,
+            "top10_genes": [
+              "ISG20",
+              "IFIT1",
+              "HERC5",
+              "CCL2",
+              "IRF1",
+              "CXCL1",
+              "MED10",
+              "PTGER4",
+              "ST3GAL1",
+              "ZCRB1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "hallmark": {
+    "n_genes": 1995,
+    "n_programs": 47,
+    "summary": {
+      "n_seeds": 3,
+      "primary_term": "Interferon Alpha Response",
+      "full_primary_cohen_d": {
+        "mean": 4.8667,
+        "sd": 0.0114
+      },
+      "full_cd14_mono_d": {
+        "mean": 7.786,
+        "sd": 0.0638
+      },
+      "full_rank_list": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_slot_abs_d": {
+        "mean": 0.8327,
+        "sd": 0.5936
+      },
+      "shuffled_top_slot_auroc": {
+        "mean": 0.5058,
+        "sd": 0.01
+      },
+      "heldout_terms": [
+        "Interferon Alpha Response",
+        "Interferon Gamma Response"
+      ],
+      "heldout_n_residual_list": [
+        1,
+        1,
+        1
+      ],
+      "heldout_corr_with_full_ifn": {
+        "mean": 0.9488,
+        "sd": 0.0017
+      },
+      "heldout_cohen_d_all": {
+        "mean": 3.6453,
+        "sd": 0.0062
+      },
+      "heldout_cohen_d_cd14_mono": {
+        "mean": 8.2417,
+        "sd": 0.0244
+      },
+      "heldout_auroc": {
+        "mean": 0.9086,
+        "sd": 0.0064
+      },
+      "heldout_max_orth_err": 1.182197593152523e-06
+    },
+    "per_seed": [
+      {
+        "seed": 0,
+        "full": {
+          "runtime_s": 47.97,
+          "programs_in_use": 45,
+          "primary_term": "Interferon Alpha Response",
+          "primary_cohen_d": 4.853,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 7.754,
+            "CD16+ Monocytes": 6.143,
+            "DC": 8.205,
+            "CD4+ T cells": 4.866,
+            "CD8+ T cells": 4.099,
+            "B": 5.065,
+            "NK cells": 4.421
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Alpha Response",
+              "cohen_d": 4.853,
+              "padj": 0.0
+            },
+            {
+              "program": "Interferon Gamma Response",
+              "cohen_d": 1.742,
+              "padj": 0.0
+            },
+            {
+              "program": "Androgen Response",
+              "cohen_d": -1.05,
+              "padj": 0.0
+            },
+            {
+              "program": "Hypoxia",
+              "cohen_d": -0.995,
+              "padj": 0.0
+            },
+            {
+              "program": "Apoptosis",
+              "cohen_d": -0.911,
+              "padj": 0.0
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG15",
+            "ISG20",
+            "IFIT3",
+            "MX1",
+            "LY6E",
+            "OAS1",
+            "IFI44L",
+            "PLSCR1",
+            "IRF7",
+            "IFIT2"
+          ]
+        },
+        "heldout_residual": {
+          "runtime_s": 51.01,
+          "n_residual_auto": 1,
+          "r2_before": 0.0014,
+          "r2_after": 0.0025,
+          "max_orth_err": 1.182197593152523e-06,
+          "best_residual_idx": 0,
+          "best_abs_corr_with_full_ifn": 0.9501,
+          "best_abs_cohen_d_all": 3.642,
+          "best_abs_cohen_d_cd14_mono": 8.276,
+          "gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.9149,
+            "top50_hits": 19,
+            "ora_pval": 4.231135055812397e-18,
+            "top10_genes": [
+              "ISG15",
+              "IFIT3",
+              "IDO1",
+              "IFIT1",
+              "OAS1",
+              "OASL",
+              "IFITM2",
+              "EPSTI1",
+              "SAMD9L",
+              "IFIT2"
+            ]
+          }
+        },
+        "mask_shuffled": {
+          "runtime_s": 48.07,
+          "primary_slot_cohen_d": 0.398,
+          "primary_slot_rank_by_abs_d": 23,
+          "max_slot_abs_cohen_d": 3.335,
+          "top_slot_gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.5196,
+            "top50_hits": 5,
+            "ora_pval": 0.013580113047022538,
+            "top10_genes": [
+              "IFIT1",
+              "IFIT3",
+              "TALDO1",
+              "EPSTI1",
+              "CMPK2",
+              "NT5C3A",
+              "GPX1",
+              "RTP4",
+              "PARP9",
+              "CFD"
+            ]
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "full": {
+          "runtime_s": 48.38,
+          "programs_in_use": 44,
+          "primary_term": "Interferon Alpha Response",
+          "primary_cohen_d": 4.881,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 7.729,
+            "CD16+ Monocytes": 6.149,
+            "DC": 8.238,
+            "CD4+ T cells": 4.847,
+            "CD8+ T cells": 4.063,
+            "B": 5.082,
+            "NK cells": 4.387
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Alpha Response",
+              "cohen_d": 4.881,
+              "padj": 0.0
+            },
+            {
+              "program": "Interferon Gamma Response",
+              "cohen_d": 1.756,
+              "padj": 0.0
+            },
+            {
+              "program": "Androgen Response",
+              "cohen_d": -0.988,
+              "padj": 0.0
+            },
+            {
+              "program": "Hypoxia",
+              "cohen_d": -0.97,
+              "padj": 0.0
+            },
+            {
+              "program": "IL-2/STAT5 Signaling",
+              "cohen_d": 0.842,
+              "padj": 2.1632330476291806e-99
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG15",
+            "ISG20",
+            "IFIT3",
+            "MX1",
+            "LY6E",
+            "OAS1",
+            "IFI44L",
+            "IRF7",
+            "PLSCR1",
+            "IFIT2"
+          ]
+        },
+        "heldout_residual": {
+          "runtime_s": 50.48,
+          "n_residual_auto": 1,
+          "r2_before": 0.0013,
+          "r2_after": 0.0024,
+          "max_orth_err": 6.782547643524595e-07,
+          "best_residual_idx": 0,
+          "best_abs_corr_with_full_ifn": 0.9464,
+          "best_abs_cohen_d_all": 3.64,
+          "best_abs_cohen_d_cd14_mono": 8.222,
+          "gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.911,
+            "top50_hits": 19,
+            "ora_pval": 4.231135055812397e-18,
+            "top10_genes": [
+              "ISG15",
+              "IFIT3",
+              "IDO1",
+              "IFIT1",
+              "OAS1",
+              "OASL",
+              "IFITM2",
+              "EPSTI1",
+              "SAMD9L",
+              "IFIT2"
+            ]
+          }
+        },
+        "mask_shuffled": {
+          "runtime_s": 47.37,
+          "primary_slot_cohen_d": 1.672,
+          "primary_slot_rank_by_abs_d": 6,
+          "max_slot_abs_cohen_d": 2.979,
+          "top_slot_gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.5017,
+            "top50_hits": 3,
+            "ora_pval": 0.17573771027717514,
+            "top10_genes": [
+              "IFIT3",
+              "SAMD9",
+              "TNFAIP6",
+              "PHLDA1",
+              "CD3D",
+              "ZFP36L1",
+              "EIF5",
+              "C1QBP",
+              "RPS3",
+              "SERPINA1"
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "full": {
+          "runtime_s": 46.99,
+          "programs_in_use": 44,
+          "primary_term": "Interferon Alpha Response",
+          "primary_cohen_d": 4.866,
+          "primary_rank_by_abs_d": 1,
+          "cohen_d_by_celltype": {
+            "CD14+ Monocytes": 7.875,
+            "CD16+ Monocytes": 6.281,
+            "DC": 8.308,
+            "CD4+ T cells": 4.879,
+            "CD8+ T cells": 4.125,
+            "B": 5.001,
+            "NK cells": 4.404
+          },
+          "top5_by_abs_d": [
+            {
+              "program": "Interferon Alpha Response",
+              "cohen_d": 4.866,
+              "padj": 0.0
+            },
+            {
+              "program": "Interferon Gamma Response",
+              "cohen_d": 1.742,
+              "padj": 0.0
+            },
+            {
+              "program": "Bile Acid Metabolism",
+              "cohen_d": -1.015,
+              "padj": 0.0
+            },
+            {
+              "program": "Androgen Response",
+              "cohen_d": -0.932,
+              "padj": 0.0
+            },
+            {
+              "program": "IL-2/STAT5 Signaling",
+              "cohen_d": 0.905,
+              "padj": 1.460653442743388e-126
+            }
+          ],
+          "top10_decoder_genes": [
+            "ISG15",
+            "ISG20",
+            "IFIT3",
+            "MX1",
+            "LY6E",
+            "OAS1",
+            "IFI44L",
+            "PLSCR1",
+            "IRF7",
+            "IFIT2"
+          ]
+        },
+        "heldout_residual": {
+          "runtime_s": 50.51,
+          "n_residual_auto": 1,
+          "r2_before": 0.0014,
+          "r2_after": 0.0025,
+          "max_orth_err": 3.381137503311038e-07,
+          "best_residual_idx": 0,
+          "best_abs_corr_with_full_ifn": 0.9498,
+          "best_abs_cohen_d_all": 3.654,
+          "best_abs_cohen_d_cd14_mono": 8.227,
+          "gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.8999,
+            "top50_hits": 20,
+            "ora_pval": 1.336774010481193e-19,
+            "top10_genes": [
+              "ISG15",
+              "IFIT3",
+              "IDO1",
+              "IFIT1",
+              "OAS1",
+              "OASL",
+              "IFITM2",
+              "EPSTI1",
+              "SAMD9L",
+              "IFIT2"
+            ]
+          }
+        },
+        "mask_shuffled": {
+          "runtime_s": 48.14,
+          "primary_slot_cohen_d": 0.428,
+          "primary_slot_rank_by_abs_d": 22,
+          "max_slot_abs_cohen_d": 3.291,
+          "top_slot_gene_recovery": {
+            "n_bg": 1995,
+            "n_target": 58,
+            "auroc": 0.4962,
+            "top50_hits": 1,
+            "ora_pval": 0.775501019715115,
+            "top10_genes": [
+              "ISG15",
+              "APOBEC3G",
+              "SLC31A2",
+              "CCL2",
+              "PHLDA1",
+              "DECR1",
+              "C1QBP",
+              "BTG2",
+              "ARF4",
+              "RBBP7"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

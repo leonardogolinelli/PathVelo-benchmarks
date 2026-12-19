@@ -398,11 +398,19 @@ def _run_pathvelo_scenario(
     qry_bt = qry_raw.obs[meta["qry_batch_key"]].astype(str).to_numpy()
 
     rows = []
-    configs = [("pathvelo_zeroshot", 0, 0.5, 0.0)]
+    configs: list[tuple[str, int, float, float, str, str]] = [
+        ("pathvelo_zeroshot", 0, 0.5, 0.0, "reference", "pathvelo_zeroshot")
+    ]
     for df in drop_fracs:
-        configs.append((f"pathvelo_drop{int(df * 100)}", 100, 0.5, df))
+        configs.append(
+            (f"pathvelo_drop{int(df * 100)}", 100, 0.5, df, "reference", "pathvelo")
+        )
+    if scenario == "immune_to_kang_ifn":
+        configs.append(
+            ("pathvelo_stdnorm", 100, 0.5, 0.0, "standard_normal", "pathvelo_stdnorm")
+        )
 
-    for tag, ep, ridge, df in configs:
+    for tag, ep, ridge, df, q_prior, m_label in configs:
         zp = out_dir / f"qry_z_{tag}.npy"
         mp = out_dir / f"meta_{tag}.json"
         if zp.exists() and mp.exists() and not force:
@@ -417,6 +425,7 @@ def _run_pathvelo_scenario(
             batch_key=meta["qry_batch_key"],
             epochs=ep,
             ridge_in_subspace=ridge,
+            prior=q_prior,
             seed=seed,
         )
         qry_z = q_m.get_outputs()["latent"].astype(np.float32)
@@ -433,7 +442,7 @@ def _run_pathvelo_scenario(
         )
         row = {
             "scenario": scenario,
-            "method": "pathvelo_zeroshot" if ep == 0 else "pathvelo",
+            "method": m_label,
             "drop_frac": df,
             "seed": seed,
             "tag": tag,

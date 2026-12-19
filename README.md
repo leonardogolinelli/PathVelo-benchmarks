@@ -21,6 +21,7 @@ development with PathVelo"*).
    | `velobench-utv` | 3.10 | `UniTVelo 0.2.5.2` | [`envs/velobench-utv.txt`](envs/velobench-utv.txt) |
    | `velobench-c2f` | 3.9 | `cell2fate`, `cellDancer 1.1.7` | [`envs/velobench-c2f.txt`](envs/velobench-c2f.txt) |
    | `velobench-rgv` | 3.10 | `RegVelo 1.0`, `CellRank` GPCCA CRISPR eval | [`envs/velobench-rgv.txt`](envs/velobench-rgv.txt) |
+   | `exprbench` | 3.11 | `scVI 1.4.2`, `expiMap` (`scArches 0.6.1`), `scib-metrics 0.5.10` (Preprint v2 expression benchmarks) | [`envs/exprbench.txt`](envs/exprbench.txt) |
 
    Create each environment with `conda` and pass the matching PyTorch wheel index so `+cu121` / `+cu113` tags resolve directly:
 
@@ -39,6 +40,10 @@ development with PathVelo"*).
 
    conda create -n velobench-rgv python=3.10 -y
    conda run -n velobench-rgv pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/velobench-rgv.txt
+
+   # Optional Preprint v2 expression integration & query-mapping peer environment:
+   conda create -n exprbench python=3.11 -y
+   conda run -n exprbench pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r envs/exprbench.txt
    ```
 
    *(CPU / macOS single-dataset smoke tests: the lockfiles above pin Linux CUDA wheels to reproduce the exact GPU benchmark environment. To smoke-test `PathVelo` + `scVelo` on CPU without CUDA wheels, install a `"torch>=2.1"` CPU wheel + `pip install "pathvelo[examples]" "pandas<3"` (`scvelo 0.3.4`'s dynamical mode requires `pandas<3`), run `prepare_core_datasets.py --only pancreas` and `prepare_gene_sets.py`, then run `python benchmarks/baselines/run_pathvelo.py --datasets pancreas` directly in that virtualenv.)*
@@ -103,6 +108,13 @@ development with PathVelo"*).
 - `pancreas_fate_redirection.py` — standalone 1-seed exploratory fate-redirection script (`results/perturb_biology_showcase_1seed.json`) and shared Markov absorption helpers.
 - `export_crispr_ko_table.py` — per-KO pigment depletion table (`results/check1_crispr_per_ko.json`) read by `make_figures.py` (run after `run_pathvelo_zebrafish.py`).
 
+### Expression-only atlas integration, query-to-reference mapping & interpretability (`benchmarks/expression_integration/`)
+- `prepare_atlases.py` — downloads the three official scIB human atlases (Immune, Pancreas, Lung) and Kang et al. (2018) IFN-$\beta$ PBMCs.
+- `benchmark_integration.py` — 3-atlas × 3-seed integration benchmark (`PathVelo v0.18.0`, `expiMap`, `scVI`, `PCA`) with exact Reactome HVG/mask parity, official `scib-metrics`, and optional compact reference checkpoint export (`--export-references`).
+- `benchmark_query_mapping.py` — 5-scenario × 3-seed leak-free query-to-reference mapping benchmark (`PathVelo.load_reference().map_query()` vs. `expiMap/scArches` and `scVI/scArches`), including 0%/10%/20% missing-HVG curves, `prior="standard_normal"` perturbation transfer, and `concat(ref, query)` `scib-metrics`.
+- `benchmark_kang_ifn.py` — 3-seed Kang 2018 IFN-$\beta$ Reactome ranking, MSigDB Hallmark held-out IFN orthogonal residual discovery (`fit_residual_programs("auto")`), and size/overlap-matched `mask_shuffled` controls.
+- `tables/` & `README.md` — verified 3-seed per-seed and mean ± SD CSV/JSON tables and full summary (see [`benchmarks/expression_integration/README.md`](benchmarks/expression_integration/README.md)).
+
 ### Publication figures (`benchmarks/figures/`)
 - `make_figures.py` — generates the benchmark, atlas, labeling, residual and perturbation figures from saved JSON/NPZ outputs (not every manuscript figure; stream, direction and program-trend panels are not covered here). Note that saved `.npz`/JSON keys `lineagevi_gene`, `lineagevi_pinv`, and `lineagevi_jvp` denote `PathVelo (gene)`, `PathVelo (pinv)`, and `PathVelo (jvp)`.
 
@@ -138,6 +150,13 @@ conda run -n pathvelo-gpu python benchmarks/perturbation/pancreas_68gp_null.py
 
 # 6. Render Figures 2, 3, 4, 6, 7, and 8 into figures/
 conda run -n pathvelo-gpu python benchmarks/figures/make_figures.py
+
+# 7. Mode="expression" 3-atlas integration, query mapping & Kang IFN-beta benchmarks (Preprint v2; pathvelo>=0.18.0)
+PEER_PY=$(conda run -n exprbench which python)
+conda run -n pathvelo-gpu python benchmarks/expression_integration/prepare_atlases.py
+conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_integration.py --atlases immune pancreas lung --seeds 0 1 2 --peer-python "$PEER_PY"
+conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_query_mapping.py --seeds 0 1 2 --peer-python "$PEER_PY"
+conda run -n pathvelo-gpu python benchmarks/expression_integration/benchmark_kang_ifn.py --seeds 0 1 2
 ```
 
 ## Citation
